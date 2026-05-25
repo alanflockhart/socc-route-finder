@@ -40,6 +40,12 @@ const CONFIG = {
   TOMTOM_API_KEY: 'gfJ7YgzD1qiK52uAs0WP2zzb5769eMBC',
   ROAD_CLOSURES_ENABLED: true,   // false = disable ALL TomTom features (no API calls made)
 
+  // ── Defibrillators (AED) — OpenStreetMap Overpass API ─────────────
+  // Free, no key, CORS-enabled. Queries emergency=defibrillator nodes
+  // in the Cambridgeshire area. Nearby nodes are clustered into one
+  // marker per settlement (300 m radius). Results cached 24 hours.
+  DEFIBS_ENABLED: true,          // false = hide toggle and make no Overpass calls
+
   // ── Routes tab column mapping ──────────────────────────────────────
   // Maps Google Sheet column headers (lowercase) → internal field names.
   // If a sheet column header is NOT listed here, it passes through as-is
@@ -236,5 +242,8 @@ const DEMO_CAFES = [
 /* ════════════════════════════════════════════════════════════════════
    WEATHER — Open-Meteo API (free, no API key, CORS-enabled)
    ════════════════════════════════════════════════════════════════════ */
+
+// Defib clustering radius — nodes within this distance are merged into one settlement marker
+export const DEFIB_CLUSTER_RADIUS_M = 300;
 
 export { CONFIG, DEMO_ROUTES, DEMO_CAFES };

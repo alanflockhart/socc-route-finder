@@ -3,6 +3,7 @@ import { escHtml, safe, safeNum, normaliseDir, slugify } from './utils.js';
 import { state, allCafes, filteredRoutes, openMaps } from './state.js';
 import { dbg } from './api.js';
 import { addClosuresToCardMap, loadMapClosures, updateClosureLayers, masterClosureLayer, masterRoadworkLayer } from './closures.js';
+import { loadDefibs, updateDefibLayer } from './defibs.js';
 
 /* ════════════════════════════════════════════════════════════════════
    MAP LOGIC — Master map + individual card maps
@@ -516,6 +517,12 @@ export async function refreshMasterMap() {
   if (CONFIG.ROAD_CLOSURES_ENABLED && CONFIG.TOMTOM_API_KEY) {
     loadMapClosures().then(() => {
       updateClosureLayers();
+    }).catch(() => {});
+  }
+
+  if (CONFIG.DEFIBS_ENABLED) {
+    loadDefibs().then(() => {
+      updateDefibLayer();
     }).catch(() => {});
   }
 }

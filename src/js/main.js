@@ -8,6 +8,7 @@ import { dbg, fetchRoutes, fetchCafes, clearCache } from './api.js';
 import { setAllRoutes, setAllCafes, setWeatherData, allRoutes, allCafes } from './state.js';
 import { fetchWeather, renderWeatherStrip, renderRidePlanner, adjustPlannerDist, adjustRange, setRenderCards } from './weather.js';
 import { setMapRefs, loadMapClosures } from './closures.js';
+import { setDefibMapRef, loadDefibs } from './defibs.js';
 import { renderCards, setCardDeps } from './cards.js';
 import { refreshMasterMap, getMasterMap, getLeafletMaps, switchView, toggleMap, openMapForCard, shareRoute, checkHash, scrollToCard } from './map.js';
 import { applyFilters, initControls, resetFilters, populateRegionDropdown, adjustFilterRanges } from './filters.js';
@@ -18,6 +19,7 @@ import { toggleCompare, initCompare } from './compare.js';
 setRenderCards(renderCards);
 setCardDeps(openMapForCard, checkHash);
 setMapRefs(getMasterMap, getLeafletMaps);
+setDefibMapRef(getMasterMap);
 
 /* ── Expose functions needed by dynamically-generated HTML ──────── */
 window.scrollToCard  = scrollToCard;
@@ -102,6 +104,9 @@ async function init() {
 
     if (CONFIG.ROAD_CLOSURES_ENABLED && CONFIG.TOMTOM_API_KEY) {
       loadMapClosures().catch(() => {});
+    }
+    if (CONFIG.DEFIBS_ENABLED) {
+      loadDefibs().catch(() => {});
     }
   } catch (err) {
     dbg(`init failed: ${err.message}`, false);

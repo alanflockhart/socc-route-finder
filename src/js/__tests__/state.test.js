@@ -1,6 +1,16 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { state, savePrefs, PREFS_KEY } from '../state.js';
+
+// Node 22+ ships a built-in localStorage that lacks clear/removeItem in some
+// configurations. Stub it with a full in-memory implementation.
+const _store = {};
+vi.stubGlobal('localStorage', {
+  getItem: (k) => (k in _store ? _store[k] : null),
+  setItem: (k, v) => { _store[k] = String(v); },
+  removeItem: (k) => { delete _store[k]; },
+  clear: () => { Object.keys(_store).forEach(k => delete _store[k]); },
+});
 
 /**
  * Tests for filter preference persistence (savePrefs / loadPrefs round-trip).
@@ -111,6 +121,7 @@ describe('savePrefs', () => {
       'targetDistance', 'excludeBusway', 'closureMode',
       'directions', 'sort', 'region', 'type',
       'distMin', 'distMax', 'ascentMin', 'ascentMax',
+      'showDefibs',
     ];
     for (const key of expectedKeys) {
       expect(prefs).toHaveProperty(key);

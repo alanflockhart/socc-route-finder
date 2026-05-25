@@ -6,6 +6,7 @@ import { refreshMasterMap, getMasterMap } from './map.js';
 import { checkHash } from './map.js';
 import { getSelectedDayWeather, renderRidePlannerForDay } from './weather.js';
 import { updateClosureLayers } from './closures.js';
+import { updateDefibLayer } from './defibs.js';
 
 /* ════════════════════════════════════════════════════════════════════
    FILTERING & SORTING
@@ -104,6 +105,10 @@ export function resetFilters() {
   state.mapDisplay = 'all';
   state.excludeBusway = false;
   state.closureMode = 'closures';
+  state.showDefibs = false;
+  const defibCb = document.getElementById('defibToggle');
+  if (defibCb) defibCb.checked = false;
+  updateDefibLayer();
 
   localStorage.removeItem(PREFS_KEY);
 
@@ -176,6 +181,12 @@ export function loadPrefs() {
       state.excludeBusway = prefs.excludeBusway;
       const cb = document.getElementById('buswayToggle');
       if (cb) cb.checked = prefs.excludeBusway;
+    }
+
+    if (typeof prefs.showDefibs === 'boolean') {
+      state.showDefibs = prefs.showDefibs;
+      const cb = document.getElementById('defibToggle');
+      if (cb) cb.checked = prefs.showDefibs;
     }
 
     if (['off', 'closures', 'all'].includes(prefs.closureMode)) {
@@ -372,6 +383,12 @@ export function initControls() {
       savePrefs();
       updateClosureLayers();
     });
+  });
+
+  document.getElementById('defibToggle')?.addEventListener('change', e => {
+    state.showDefibs = e.target.checked;
+    savePrefs();
+    updateDefibLayer();
   });
 
   document.getElementById('sortSelect').addEventListener('change', e => {
