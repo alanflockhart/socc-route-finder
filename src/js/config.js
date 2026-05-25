@@ -15,10 +15,10 @@ const CONFIG = {
   //   3. SHEET_GID — the gid= parameter in the URL (each tab has a unique GID)
   //   4. CAFES_GID — same, but for the Cafés tab
   // The sheet must be published (not just shared) for CSV fetch to work.
-  SHEET_ID:      '2PACX-1vQflvwcr6Nf1NVyvv45Jt7YWF3fxZO0ecaN8JwMYU4gQeghoYR7eLmkGS7zfSqdlA8VuiIhkQ4eCAYz',
+  SHEET_ID:      '2PACX-1vQeYWUCuu_9otO9Fpg2CK_400RnuWSN75fbmKHs-buZFUWKXuPBDFLctvVnV1bLbYejXF5HI4QFqEg5',
   SHEET_NAME:    'Routes',       // Display name only — not used for fetching
-  SHEET_GID:     '429694098',    // GID for the Routes tab
-  CAFES_GID:     '2092417686',   // GID for the Cafés tab
+  SHEET_GID:     '1225500897',   // GID for the Routes tab
+  CAFES_GID:     '611949053',    // GID for the Cafés tab
 
   // ── Development & debugging ────────────────────────────────────────
   USE_DEMO_DATA: false,          // true = ignore Google Sheet, use hardcoded demo routes (for offline dev)
