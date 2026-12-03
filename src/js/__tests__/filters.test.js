@@ -1,34 +1,13 @@
-import { describe, it, expect } from 'vitest';
-import { normaliseDir } from '../utils.js';
-
-/**
- * The filter logic from applyFilters() in filters.js uses DOM/state dependencies,
- * so we extract and test the pure filtering predicate independently.
- *
- * This mirrors the filter body from:
- *   const filtered = allRoutes.filter(r => { ... });
- */
-function filterRoute(route, state) {
-  // Region filter
-  if (state.region !== 'all') {
-    const routeRegion = route.region || 'Cambridge Core';
-    if (routeRegion !== state.region) return false;
-  }
-  // Type filter
-  if (state.type !== 'all' && route.type && route.type !== state.type) return false;
-  // Distance filter
-  const d = parseFloat(route.distance_miles) || 0;
-  if (d < state.distMin || d > state.distMax) return false;
-  // Ascent filter
-  const a = parseFloat(route.ascent_metres) || 0;
-  if (a < state.ascentMin || a > state.ascentMax) return false;
-  // Direction filter
-  const dir = normaliseDir(route.direction);
-  if (dir && !state.directions.has(dir)) return false;
-  // Busway filter
-  if (state.excludeBusway && route.busway_segment === true) return false;
-  return true;
-}
+// @vitest-environment jsdom
+import { describe, it, expect, beforeEach } from 'vitest';
+import {
+  matchesRouteFilters,
+  sortRoutesList,
+  parseLastRiddenDate,
+  adjustFilterRanges,
+  populateRegionDropdown,
+} from '../filters.js';
+import { state } from '../state.js';
 
 function defaultState(overrides = {}) {
   return {
@@ -57,253 +36,201 @@ function makeRoute(overrides = {}) {
   };
 }
 
-/* ── Region filtering ────────────────────────────────────────────── */
-describe('filterRoute — region', () => {
+describe('matchesRouteFilters — region', () => {
   it('passes all routes when region is "all"', () => {
-    const state = defaultState({ region: 'all' });
-    expect(filterRoute(makeRoute({ region: 'Peak District' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ region: 'Cambridge Core' }), state)).toBe(true);
+    const fs = defaultState({ region: 'all' });
+    expect(matchesRouteFilters(makeRoute({ region: 'Peak District' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ region: 'Cambridge Core' }), fs)).toBe(true);
   });
 
   it('filters by specific region', () => {
-    const state = defaultState({ region: 'Peak District' });
-    expect(filterRoute(makeRoute({ region: 'Peak District' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ region: 'Cambridge Core' }), state)).toBe(false);
+    const fs = defaultState({ region: 'Peak District' });
+    expect(matchesRouteFilters(makeRoute({ region: 'Peak District' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ region: 'Cambridge Core' }), fs)).toBe(false);
   });
 
   it('defaults missing region to "Cambridge Core"', () => {
-    const state = defaultState({ region: 'Cambridge Core' });
-    expect(filterRoute(makeRoute({ region: undefined }), state)).toBe(true);
-    // Empty string is falsy, so `r.region || 'Cambridge Core'` yields 'Cambridge Core'
-    expect(filterRoute(makeRoute({ region: '' }), state)).toBe(true);
+    const fs = defaultState({ region: 'Cambridge Core' });
+    expect(matchesRouteFilters(makeRoute({ region: undefined }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ region: '' }), fs)).toBe(true);
   });
 });
 
-/* ── Type filtering ──────────────────────────────────────────────── */
-describe('filterRoute — type', () => {
+describe('matchesRouteFilters — type (strict case-insensitive)', () => {
   it('passes all types when type is "all"', () => {
-    const state = defaultState({ type: 'all' });
-    expect(filterRoute(makeRoute({ type: 'Road' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ type: 'Gravel' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ type: 'MTB' }), state)).toBe(true);
+    const fs = defaultState({ type: 'all' });
+    expect(matchesRouteFilters(makeRoute({ type: 'Road' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ type: 'Gravel' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ type: 'MTB' }), fs)).toBe(true);
   });
 
-  it('filters by specific type', () => {
-    const state = defaultState({ type: 'Road' });
-    expect(filterRoute(makeRoute({ type: 'Road' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ type: 'MTB' }), state)).toBe(false);
+  it('filters by specific type case-insensitively', () => {
+    const fs = defaultState({ type: 'mtb' });
+    expect(matchesRouteFilters(makeRoute({ type: 'MTB' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ type: 'Road' }), fs)).toBe(false);
   });
 
-  it('passes routes with no type when filtering (type is falsy)', () => {
-    const state = defaultState({ type: 'Road' });
-    // When r.type is falsy, the condition `r.type && r.type !== state.type` is false
-    expect(filterRoute(makeRoute({ type: '' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ type: undefined }), state)).toBe(true);
-  });
-});
-
-/* ── Distance filtering ──────────────────────────────────────────── */
-describe('filterRoute — distance', () => {
-  it('includes routes within range', () => {
-    const state = defaultState({ distMin: 20, distMax: 50 });
-    expect(filterRoute(makeRoute({ distance_miles: '30' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ distance_miles: '20' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ distance_miles: '50' }), state)).toBe(true);
-  });
-
-  it('excludes routes below minimum', () => {
-    const state = defaultState({ distMin: 20, distMax: 50 });
-    expect(filterRoute(makeRoute({ distance_miles: '10' }), state)).toBe(false);
-  });
-
-  it('excludes routes above maximum', () => {
-    const state = defaultState({ distMin: 20, distMax: 50 });
-    expect(filterRoute(makeRoute({ distance_miles: '60' }), state)).toBe(false);
-  });
-
-  it('treats non-numeric distance as 0', () => {
-    const state = defaultState({ distMin: 0, distMax: 50 });
-    expect(filterRoute(makeRoute({ distance_miles: 'N/A' }), state)).toBe(true);
-    const stateMin = defaultState({ distMin: 5, distMax: 50 });
-    expect(filterRoute(makeRoute({ distance_miles: 'N/A' }), stateMin)).toBe(false);
+  it('excludes routes with missing/empty type when filtering by a specific type', () => {
+    const fs = defaultState({ type: 'Road' });
+    expect(matchesRouteFilters(makeRoute({ type: '' }), fs)).toBe(false);
+    expect(matchesRouteFilters(makeRoute({ type: undefined }), fs)).toBe(false);
   });
 });
 
-/* ── Ascent filtering ────────────────────────────────────────────── */
-describe('filterRoute — ascent', () => {
-  it('includes routes within ascent range', () => {
-    const state = defaultState({ ascentMin: 100, ascentMax: 500 });
-    expect(filterRoute(makeRoute({ ascent_metres: '200' }), state)).toBe(true);
+describe('matchesRouteFilters — distance, ascent, direction, busway', () => {
+  it('filters distance inclusively and treats non-numeric as 0', () => {
+    const fs = defaultState({ distMin: 20, distMax: 50 });
+    expect(matchesRouteFilters(makeRoute({ distance_miles: '30' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ distance_miles: '20' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ distance_miles: '50' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ distance_miles: '10' }), fs)).toBe(false);
+    expect(matchesRouteFilters(makeRoute({ distance_miles: '60' }), fs)).toBe(false);
+    expect(matchesRouteFilters(makeRoute({ distance_miles: 'N/A' }), fs)).toBe(false);
   });
 
-  it('excludes routes below ascent minimum', () => {
-    const state = defaultState({ ascentMin: 100, ascentMax: 500 });
-    expect(filterRoute(makeRoute({ ascent_metres: '50' }), state)).toBe(false);
+  it('filters ascent inclusively', () => {
+    const fs = defaultState({ ascentMin: 100, ascentMax: 500 });
+    expect(matchesRouteFilters(makeRoute({ ascent_metres: '200' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ ascent_metres: '50' }), fs)).toBe(false);
+    expect(matchesRouteFilters(makeRoute({ ascent_metres: '600' }), fs)).toBe(false);
   });
 
-  it('excludes routes above ascent maximum', () => {
-    const state = defaultState({ ascentMin: 100, ascentMax: 500 });
-    expect(filterRoute(makeRoute({ ascent_metres: '600' }), state)).toBe(false);
-  });
-});
-
-/* ── Direction filtering ─────────────────────────────────────────── */
-describe('filterRoute — direction', () => {
-  it('includes routes whose direction is in the set', () => {
-    const state = defaultState({ directions: new Set(['N', 'S']) });
-    expect(filterRoute(makeRoute({ direction: 'N' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ direction: 'S' }), state)).toBe(true);
+  it('normalises direction before checking set membership', () => {
+    const fs = defaultState({ directions: new Set(['NW']) });
+    expect(matchesRouteFilters(makeRoute({ direction: 'nw' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ direction: 'NW/SE' }), fs)).toBe(true);
+    expect(matchesRouteFilters(makeRoute({ direction: 'E' }), fs)).toBe(false);
+    expect(matchesRouteFilters(makeRoute({ direction: '' }), fs)).toBe(true);
   });
 
-  it('excludes routes whose direction is not in the set', () => {
-    const state = defaultState({ directions: new Set(['N', 'S']) });
-    expect(filterRoute(makeRoute({ direction: 'E' }), state)).toBe(false);
-  });
-
-  it('normalises direction before checking (lowercase, slash)', () => {
-    const state = defaultState({ directions: new Set(['NW']) });
-    expect(filterRoute(makeRoute({ direction: 'nw' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ direction: 'NW/SE' }), state)).toBe(true);
-  });
-
-  it('passes routes with empty direction (no direction to exclude)', () => {
-    const state = defaultState({ directions: new Set(['N']) });
-    expect(filterRoute(makeRoute({ direction: '' }), state)).toBe(true);
-    expect(filterRoute(makeRoute({ direction: null }), state)).toBe(true);
-  });
-});
-
-/* ── Busway filtering ────────────────────────────────────────────── */
-describe('filterRoute — busway exclusion', () => {
-  it('includes busway routes when excludeBusway is false', () => {
-    const state = defaultState({ excludeBusway: false });
-    expect(filterRoute(makeRoute({ busway_segment: true }), state)).toBe(true);
-  });
-
-  it('excludes busway routes when excludeBusway is true', () => {
-    const state = defaultState({ excludeBusway: true });
-    expect(filterRoute(makeRoute({ busway_segment: true }), state)).toBe(false);
-  });
-
-  it('includes non-busway routes when excludeBusway is true', () => {
-    const state = defaultState({ excludeBusway: true });
-    expect(filterRoute(makeRoute({ busway_segment: false }), state)).toBe(true);
+  it('excludes busway routes only when excludeBusway is true', () => {
+    expect(
+      matchesRouteFilters(
+        makeRoute({ busway_segment: true }),
+        defaultState({ excludeBusway: false })
+      )
+    ).toBe(true);
+    expect(
+      matchesRouteFilters(
+        makeRoute({ busway_segment: true }),
+        defaultState({ excludeBusway: true })
+      )
+    ).toBe(false);
+    expect(
+      matchesRouteFilters(
+        makeRoute({ busway_segment: false }),
+        defaultState({ excludeBusway: true })
+      )
+    ).toBe(true);
   });
 });
 
-/* ── Combined filters ────────────────────────────────────────────── */
-describe('filterRoute — combined', () => {
-  it('applies all filters together', () => {
-    const state = defaultState({
-      region: 'Cambridge Core',
-      type: 'Road',
-      distMin: 20,
-      distMax: 50,
-      ascentMin: 0,
-      ascentMax: 300,
-      directions: new Set(['N', 'NE']),
-      excludeBusway: true,
-    });
+describe('parseLastRiddenDate & sortRoutesList', () => {
+  it('parses ISO dates, "10 Jan", "8 Feb", "22 Dec" with year wrap, and invalid strings', () => {
+    const ref = new Date('2026-03-01T12:00:00Z');
+    const dec = parseLastRiddenDate('22 Dec', ref);
+    const jan = parseLastRiddenDate('10 Jan', ref);
+    const feb = parseLastRiddenDate('8 Feb', ref);
 
-    // Passes all filters
-    expect(filterRoute(makeRoute({
-      region: 'Cambridge Core',
-      type: 'Road',
-      distance_miles: '30',
-      ascent_metres: '200',
-      direction: 'N',
-      busway_segment: false,
-    }), state)).toBe(true);
+    expect(dec).toBe(Date.UTC(2025, 11, 22));
+    expect(jan).toBe(Date.UTC(2026, 0, 10));
+    expect(feb).toBe(Date.UTC(2026, 1, 8));
+    expect(feb).toBeGreaterThan(jan);
+    expect(jan).toBeGreaterThan(dec);
 
-    // Fails region
-    expect(filterRoute(makeRoute({
-      region: 'Peak District',
-      type: 'Road',
-      distance_miles: '30',
-      ascent_metres: '200',
-      direction: 'N',
-    }), state)).toBe(false);
+    expect(parseLastRiddenDate('', ref)).toBe(-Infinity);
+    expect(parseLastRiddenDate('Never', ref)).toBe(-Infinity);
+    expect(parseLastRiddenDate('not-a-date', ref)).toBe(-Infinity);
+    expect(parseLastRiddenDate('31 Feb', ref)).toBe(-Infinity);
+    expect(parseLastRiddenDate('31 Feb 2026', ref)).toBe(-Infinity);
+    expect(parseLastRiddenDate('Feb 30', ref)).toBe(-Infinity);
+    expect(parseLastRiddenDate('2026-02-31', ref)).toBe(-Infinity);
+    expect(parseLastRiddenDate('2024-06-01', ref)).toBe(Date.UTC(2024, 5, 1));
+  });
 
-    // Fails type
-    expect(filterRoute(makeRoute({
-      type: 'MTB',
-      distance_miles: '30',
-      ascent_metres: '200',
-      direction: 'N',
-    }), state)).toBe(false);
+  it('sorts routes chronologically by last_ridden across month/year boundaries', () => {
+    const ref = new Date('2026-03-01T12:00:00Z');
+    const routes = [
+      { route_name: 'Old Dec', last_ridden: '22 Dec' },
+      { route_name: 'Recent Feb', last_ridden: '8 Feb' },
+      { route_name: 'Never Ridden', last_ridden: '' },
+      { route_name: 'Mid Jan', last_ridden: '10 Jan' },
+    ];
+    const sorted = sortRoutesList(routes, 'last_ridden', ref);
+    expect(sorted.map((r) => r.route_name)).toEqual([
+      'Recent Feb',
+      'Mid Jan',
+      'Old Dec',
+      'Never Ridden',
+    ]);
+  });
 
-    // Fails distance
-    expect(filterRoute(makeRoute({
-      distance_miles: '60',
-      direction: 'N',
-    }), state)).toBe(false);
-
-    // Fails direction
-    expect(filterRoute(makeRoute({
-      distance_miles: '30',
-      direction: 'SW',
-    }), state)).toBe(false);
-
-    // Fails busway
-    expect(filterRoute(makeRoute({
-      distance_miles: '30',
-      direction: 'N',
-      busway_segment: true,
-    }), state)).toBe(false);
+  it('sorts by name, distance, ascent, and fmr_score', () => {
+    const routes = [
+      { route_name: 'Beta', distance_miles: 30, ascent_metres: 200, fmrScore: 5 },
+      { route_name: 'Alpha', distance_miles: 50, ascent_metres: 100, fmrScore: 10 },
+      { route_name: 'Charlie', distance_miles: 20, ascent_metres: 300, fmrScore: 1 },
+    ];
+    expect(sortRoutesList(routes, 'name').map((r) => r.route_name)).toEqual([
+      'Alpha',
+      'Beta',
+      'Charlie',
+    ]);
+    expect(sortRoutesList(routes, 'dist_asc').map((r) => r.distance_miles)).toEqual([20, 30, 50]);
+    expect(sortRoutesList(routes, 'dist_desc').map((r) => r.distance_miles)).toEqual([50, 30, 20]);
+    expect(sortRoutesList(routes, 'ascent').map((r) => r.ascent_metres)).toEqual([100, 200, 300]);
+    expect(sortRoutesList(routes, 'fmr_score').map((r) => r.fmrScore)).toEqual([10, 5, 1]);
   });
 });
 
-/* ── Sorting logic ───────────────────────────────────────────────── */
-describe('sorting comparators', () => {
-  const routes = [
-    { route_name: 'Beta', distance_miles: 30, ascent_metres: 200, fmrScore: 5, last_ridden: '2024-01-01' },
-    { route_name: 'Alpha', distance_miles: 50, ascent_metres: 100, fmrScore: 10, last_ridden: '2024-06-01' },
-    { route_name: 'Charlie', distance_miles: 20, ascent_metres: 300, fmrScore: 1, last_ridden: '' },
-  ];
-
-  function sortRoutes(arr, sortKey) {
-    const safe = (v) => {
-      if (v === null || v === undefined || v === false || v === true) return '';
-      return String(v).trim();
-    };
-    return [...arr].sort((a, b) => {
-      if (sortKey === 'fmr_score')   return (b.fmrScore || 0) - (a.fmrScore || 0);
-      if (sortKey === 'name')        return safe(a.route_name).localeCompare(safe(b.route_name));
-      if (sortKey === 'dist_asc')    return (a.distance_miles || 0) - (b.distance_miles || 0);
-      if (sortKey === 'dist_desc')   return (b.distance_miles || 0) - (a.distance_miles || 0);
-      if (sortKey === 'ascent')      return (a.ascent_metres || 0) - (b.ascent_metres || 0);
-      if (sortKey === 'last_ridden') return (b.last_ridden || '').localeCompare(a.last_ridden || '');
-      return 0;
-    });
-  }
-
-  it('sorts by name alphabetically', () => {
-    const sorted = sortRoutes(routes, 'name');
-    expect(sorted.map(r => r.route_name)).toEqual(['Alpha', 'Beta', 'Charlie']);
+describe('adjustFilterRanges & populateRegionDropdown', () => {
+  beforeEach(() => {
+    document.body.innerHTML = `
+      <select id="regionSelect"></select>
+      <input type="range" id="distMin" min="0" max="160" value="0">
+      <span id="distMinVal">0 mi</span>
+      <input type="range" id="distMax" min="0" max="160" value="160">
+      <span id="distMaxVal">160 mi</span>
+      <input type="range" id="ascentMin" min="0" max="4000" value="0">
+      <span id="ascentMinVal">0 m</span>
+      <input type="range" id="ascentMax" min="0" max="4000" value="4000">
+      <span id="ascentMaxVal">4000 m</span>
+    `;
+    state.distMin = 0;
+    state.distMax = 160;
+    state.ascentMin = 0;
+    state.ascentMax = 4000;
+    state.region = 'Cambridge Core';
   });
 
-  it('sorts by distance ascending', () => {
-    const sorted = sortRoutes(routes, 'dist_asc');
-    expect(sorted.map(r => r.distance_miles)).toEqual([20, 30, 50]);
+  it('guards adjustFilterRanges([]) without producing -Infinity', () => {
+    adjustFilterRanges([]);
+    expect(state.distMax).toBe(160);
+    expect(state.ascentMax).toBe(4000);
+    expect(document.getElementById('distMax').max).toBe('160');
   });
 
-  it('sorts by distance descending', () => {
-    const sorted = sortRoutes(routes, 'dist_desc');
-    expect(sorted.map(r => r.distance_miles)).toEqual([50, 30, 20]);
+  it('syncs distMin/distMax and ascentMin/ascentMax max ceilings', () => {
+    adjustFilterRanges([
+      { distance_miles: 84, ascent_metres: 1250 },
+      { distance_miles: 30, ascent_metres: 400 },
+    ]);
+    expect(document.getElementById('distMax').max).toBe('90');
+    expect(document.getElementById('distMin').max).toBe('90');
+    expect(document.getElementById('ascentMax').max).toBe('1300');
+    expect(document.getElementById('ascentMin').max).toBe('1300');
+    expect(state.distMax).toBe(90);
+    expect(state.ascentMax).toBe(1300);
   });
 
-  it('sorts by ascent ascending', () => {
-    const sorted = sortRoutes(routes, 'ascent');
-    expect(sorted.map(r => r.ascent_metres)).toEqual([100, 200, 300]);
-  });
-
-  it('sorts by FMR score descending', () => {
-    const sorted = sortRoutes(routes, 'fmr_score');
-    expect(sorted.map(r => r.fmrScore)).toEqual([10, 5, 1]);
-  });
-
-  it('sorts by last ridden (most recent first)', () => {
-    const sorted = sortRoutes(routes, 'last_ridden');
-    expect(sorted.map(r => r.route_name)).toEqual(['Alpha', 'Beta', 'Charlie']);
+  it('deduplicates "Cambridge Core" in populateRegionDropdown', () => {
+    populateRegionDropdown([
+      { region: 'Cambridge Core' },
+      { region: 'Cambridge Core' },
+      { region: 'Mallorca' },
+      { region: 'Peak District' },
+    ]);
+    const values = [...document.querySelectorAll('#regionSelect option')].map((o) => o.value);
+    expect(values).toEqual(['Cambridge Core', 'Mallorca', 'Peak District', 'all']);
   });
 });

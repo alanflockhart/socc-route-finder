@@ -1,0 +1,52 @@
+name: Sync Merged Routes & Overlap Index
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'public/gpx/**'
+      - 'submissions/**'
+
+permissions:
+  contents: write
+
+jobs:
+  sync_routes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild GPX overlap index
+        run: npm run build:overlap-index
+
+      - name: Commit updated overlap index if changed
+        run: |
+          if [ -n "$(git status --porcelain public/data/gpx-tracks-index.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add public/data/gpx-tracks-index.json
+            git commit -m "chore: rebuild GPX overlap index after route merge"
+            git push
+          fi
+
+      - name: Sync new route submissions to Google Sheet webhook (if configured)
+        if: ${{ secrets.SOCC_SHEET_WEBHOOK_URL != '' }}
+        env:
+          WEBHOOK_URL: ${{ secrets.SOCC_SHEET_WEBHOOK_URL }}
+        run: |
+          for file in submissions/*.json; do
+            [ -f "$file" ] || continue
+            echo "Syncing $file..."
+            curl -sf -X POST -H "Content-Type: application/json" -d @"$file" "$WEBHOOK_URL" || true
+          done

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Route — SOCC Route Finder</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="/src/styles/submit.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm14-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1a4 4 0 1 1 0-8 4 4 0 0 1 0 8ZM12 7.5l-3 3.5h6V9.5l2 1.5H12.5L15 7.5H12Zm-1-1.5h5l-2.5 3H17l3 2.25-3.5.25V13H9.5L8 11h2L12 8l-1-2Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">SOCC</div>
+        <div class="brand-sub">Swavesey &amp; Over Cycling Club</div>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="index.html" class="header-tag">Route Finder</a>
+      <a href="route-analyser.html" class="header-tag">Route Analyser</a>
+      <span class="header-tag active" aria-current="page">Submit Route</span>
+    </nav>
+  </header>
+
+  <main class="submit-main">
+    <div class="submit-intro">
+      <h1>Submit a New SOCC Route</h1>
+      <p>
+        Upload your <code>.gpx</code> file below—we automatically extract distance, ascent, direction, and GPS coordinates, then open a GitHub Pull Request for club approval. No manual Google Sheet URL pasting required.
+      </p>
+    </div>
+
+    <!-- Step 1: GPX Upload -->
+    <section class="submit-card" aria-labelledby="step1-heading">
+      <h2 id="step1-heading"><span class="step-badge">1</span> Upload GPX File</h2>
+      <div class="dropzone" id="gpxDropzone">
+        <p><strong>Drag &amp; drop a <code>.gpx</code> file here</strong> or choose one from your device.</p>
+        <label for="gpxFileInput" class="sr-only">GPX file</label>
+        <input type="file" id="gpxFileInput" accept=".gpx,application/gpx+xml,application/xml,text/xml" />
+      </div>
+      <div id="gpxError" class="hidden"></div>
+      <div id="gpxSummary" class="status-banner hidden"></div>
+      <div id="gpxWarning" class="warning-note hidden"></div>
+    </section>
+
+    <!-- Step 2: Route Details -->
+    <section class="submit-card" aria-labelledby="step2-heading">
+      <h2 id="step2-heading"><span class="step-badge">2</span> Route Details</h2>
+      <form id="routeSubmitForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="routeNameInput">Route Name *</label>
+            <input id="routeNameInput" name="route_name" type="text" required placeholder="e.g. Johnson's Old Hurst" />
+          </div>
+          <div class="form-field">
+            <label for="routeTypeInput">Route Type *</label>
+            <select id="routeTypeInput" name="type">
+              <option value="Road">Road</option>
+              <option value="MTB">MTB</option>
+              <option value="Gravel">Gravel</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="routeRegionInput">Region</label>
+            <input id="routeRegionInput" name="region" type="text" value="Cambridge Core" />
+          </div>
+          <div class="form-field">
+            <label for="routeDirInput">Direction *</label>
+            <select id="routeDirInput" name="direction">
+              <option value="N">N</option>
+              <option value="NE">NE</option>
+              <option value="E">E</option>
+              <option value="SE">SE</option>
+              <option value="S">S</option>
+              <option value="SW">SW</option>
+              <option value="W">W</option>
+              <option value="NW">NW</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="routeDistInput">Distance (miles) *</label>
+            <input id="routeDistInput" name="distance_miles" type="number" step="0.1" min="0.1" required />
+          </div>
+          <div class="form-field">
+            <label for="routeAscentInput">Ascent (metres)</label>
+            <input id="routeAscentInput" name="ascent_metres" type="number" step="1" min="0" />
+          </div>
+          <div class="form-field">
+            <label for="routeSpeedInput">Recommended Speed (mph)</label>
+            <input id="routeSpeedInput" name="recommended_speed_mph" type="number" step="0.5" min="5" value="15" />
+          </div>
+          <div class="form-field">
+            <label for="garminLinkInput">Garmin Connect Link (optional)</label>
+            <input id="garminLinkInput" name="garmin_link" type="url" placeholder="https://connect.garmin.com/modern/course/..." />
+          </div>
+          <div class="form-field">
+            <label for="sourceInput">Route Author / Source</label>
+            <input id="sourceInput" name="source" type="text" placeholder="Your name" />
+          </div>
+          <div class="form-field checkbox-row">
+            <input id="buswayInput" name="busway_segment" type="checkbox" />
+            <label for="buswayInput">Uses Guided Busway segment</label>
+          </div>
+          <div class="form-field full-width">
+            <label for="notesInput">Notes / Hazards (optional)</label>
+            <textarea id="notesInput" name="notes" rows="2" placeholder="Surface notes, café tips, seasonal hazards..."></textarea>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: GPS Coordinates & Cafe Map Picker -->
+    <section class="submit-card" aria-labelledby="step3-heading">
+      <h2 id="step3-heading"><span class="step-badge">3</span> Start, End &amp; Café GPS Coordinates</h2>
+
+      <div class="form-grid" style="margin-bottom: 1rem;">
+        <div class="form-field">
+          <label for="startLatInput">Start Lat *</label>
+          <input id="startLatInput" name="start_lat" type="number" step="0.000001" min="-90" max="90" required />
+        </div>
+        <div class="form-field">
+          <label for="startLonInput">Start Lon *</label>
+          <input id="startLonInput" name="start_lon" type="number" step="0.000001" min="-180" max="180" required />
+        </div>
+        <div class="form-field">
+          <label for="endLatInput">End Lat</label>
+          <input id="endLatInput" name="end_lat" type="number" step="0.000001" min="-90" max="90" />
+        </div>
+        <div class="form-field">
+          <label for="endLonInput">End Lon</label>
+          <input id="endLonInput" name="end_lon" type="number" step="0.000001" min="-180" max="180" />
+        </div>
+      </div>
+
+      <div class="smart-paste-row">
+        <div class="form-field">
+          <label for="smartPasteInput">Quick Paste Coordinates or Google Maps URL</label>
+          <input id="smartPasteInput" type="text" placeholder="e.g. 52.37826, -0.09073 or https://www.google.com/maps/@52.3981,0.2642,15z" />
+        </div>
+        <button type="button" id="applyPasteBtn" class="btn-secondary">Apply</button>
+      </div>
+      <div id="smartPasteMsg" class="hidden"></div>
+
+      <div class="picker-layout">
+        <div>
+          <div id="pickerMap" class="picker-map" aria-label="Interactive GPS coordinate picker map"></div>
+          <div class="action-bar" style="margin-top: 0.65rem;">
+            <span id="pickedCoordReadout" style="font-size:0.86rem;color:var(--grey-600);">Click the map to place a pin for a café or waypoint.</span>
+            <button type="button" id="setStartBtn" class="btn-secondary">Set as Start</button>
+            <button type="button" id="setEndBtn" class="btn-secondary">Set as End</button>
+            <button type="button" id="copyPickedCoordBtn" class="btn-secondary">Copy Coordinates</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 0.6rem;font-size:0.98rem;">Cafés &amp; Waypoints</h3>
+          <p id="cafeEmptyHint" style="font-size:0.85rem;color:var(--grey-600);margin:0 0 0.7rem;">
+            No waypoints yet—click the map to pick a café or stop location, then add it below.
+          </p>
+          <div class="form-grid">
+            <div class="form-field full-width">
+              <label for="cafeNameInput">Café / Waypoint Name</label>
+              <input id="cafeNameInput" type="text" placeholder="e.g. The Roastery" />
+            </div>
+            <div class="form-field">
+              <label for="pickedLatInput">Picked Lat</label>
+              <input id="pickedLatInput" type="number" step="0.000001" readonly />
+            </div>
+            <div class="form-field">
+              <label for="pickedLonInput">Picked Lon</label>
+              <input id="pickedLonInput" type="number" step="0.000001" readonly />
+            </div>
+          </div>
+          <div class="action-bar" style="margin-top:0.65rem;">
+            <button type="button" id="addCafeBtn" class="btn-secondary">Add Café / Waypoint</button>
+          </div>
+          <div id="cafeError" class="hidden"></div>
+          <ul id="cafeList" class="cafe-list"></ul>
+        </div>
+      </div>
+
+      <details class="coord-guide" id="coordGuideDetails">
+        <summary>How to find coordinates (Google Maps, Garmin Connect, RideWithGPS, Komoot, OpenStreetMap)</summary>
+        <div id="coordGuideContent" class="coord-guide-grid"></div>
+      </details>
+    </section>
+
+    <!-- Step 4: Preview & Submit PR -->
+    <section class="submit-card" aria-labelledby="step4-heading">
+      <h2 id="step4-heading"><span class="step-badge">4</span> Preview &amp; Submit Pull Request for Approval</h2>
+      <p style="font-size:0.9rem;color:var(--grey-600);margin:0 0 0.85rem;">
+        Submitting creates a GitHub Pull Request placing your GPX file in <code>public/gpx/</code> and metadata in <code>submissions/</code> for club admin review. Once approved and merged, the route index and Google Sheet sync automatically.
+      </p>
+
+      <div class="form-grid" style="margin-bottom:0.85rem;">
+        <div class="form-field">
+          <label for="transportModeSelect">Submission Transport</label>
+          <select id="transportModeSelect">
+            <option value="local-dev">Local Dev / Automated PR Relay</option>
+            <option value="dry-run">Dry-Run Preview Only</option>
+            <option value="pat">Direct GitHub API (PAT)</option>
+          </select>
+        </div>
+        <div class="form-field hidden" id="patFieldWrap">
+          <label for="githubPatInput">GitHub Personal Access Token</label>
+          <input id="githubPatInput" type="password" placeholder="ghp_..." />
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="previewPrBtn" class="btn-secondary">Preview / Dry Run</button>
+        <button type="button" id="submitPrBtn" class="btn-primary">Submit Route PR</button>
+      </div>
+
+      <div id="submitError" class="hidden"></div>
+      <div id="submitResult" class="status-banner hidden"></div>
+      <div id="prPreviewBox" class="preview-box hidden"></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script type="module" src="/src/js/submit-main.js"></script>
+</body>
+</html>

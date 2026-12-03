@@ -22,7 +22,7 @@
 <header class="site-header">
   <div class="brand">
     <div class="logo-icon">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm14-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1a4 4 0 1 1 0-8 4 4 0 0 1 0 8ZM12 7.5l-3 3.5h6V9.5l2 1.5H12.5L15 7.5H12Zm-1-1.5h5l-2.5 3H17l3 2.25-3.5.25V13H9.5L8 11h2L12 8l-1-2Z"/>
       </svg>
     </div>
@@ -31,9 +31,10 @@
       <div class="brand-sub">Swavesey & Over Cycling Club</div>
     </div>
   </div>
-  <nav class="header-nav">
-    <span class="header-tag active">Route Finder</span>
+  <nav class="header-nav" aria-label="Primary navigation">
+    <span class="header-tag active" aria-current="page">Route Finder</span>
     <a href="route-analyser.html" class="header-tag">Route Analyser</a>
+    <a href="submit-route.html" class="header-tag">Submit Route</a>
   </nav>
 </header>
 
@@ -77,11 +78,11 @@
       <p class="planner-wind-advice" id="plannerAdvice">Loading weather data...</p>
 
       <div class="planner-controls">
-        <span class="planner-control-label">Target distance</span>
+        <label class="planner-control-label" for="plannerDist">Target distance</label>
         <div class="planner-slider-group">
-          <button class="stepper-btn" data-planner-step="-5" aria-label="Decrease distance by 5 miles">−</button>
+          <button type="button" class="stepper-btn" data-planner-step="-5" aria-label="Decrease distance by 5 miles">−</button>
           <input type="range" class="planner-slider" id="plannerDist" min="10" max="130" value="40" step="5">
-          <button class="stepper-btn" data-planner-step="5" aria-label="Increase distance by 5 miles">+</button>
+          <button type="button" class="stepper-btn" data-planner-step="5" aria-label="Increase distance by 5 miles">+</button>
         </div>
         <span class="planner-slider-val" id="plannerDistVal">40 mi</span>
       </div>
@@ -101,7 +102,7 @@
 <!-- Find My Ride panel -->
 <section class="find-ride" id="findMyRide">
   <div class="find-ride-inner">
-    <button class="find-ride-toggle" id="findRideToggle" aria-expanded="false" aria-controls="findRidePanel">
+    <button type="button" class="find-ride-toggle" id="findRideToggle" aria-expanded="false" aria-controls="findRidePanel">
       <span class="find-ride-toggle-left">
         <span class="find-ride-toggle-icon">🔍</span>
         <span class="find-ride-toggle-title">Find My Ride</span>
@@ -109,7 +110,7 @@
       </span>
       <span class="find-ride-chevron">▼</span>
     </button>
-    <div class="find-ride-panel" id="findRidePanel" role="region">
+    <div class="find-ride-panel" id="findRidePanel" role="region" aria-label="Find My Ride preferences">
       <div class="find-ride-content">
         <div class="find-ride-grid">
           <div class="find-ride-field">
@@ -129,39 +130,39 @@
           <div class="find-ride-field">
             <span class="find-ride-label">Cafe stop?</span>
             <div class="find-ride-options" id="fmrCafe" role="radiogroup" aria-label="Cafe preference">
-              <button class="find-ride-opt active" data-val="any" role="radio" aria-checked="true">Don't mind</button>
-              <button class="find-ride-opt" data-val="yes" role="radio" aria-checked="false">Yes please</button>
-              <button class="find-ride-opt" data-val="no" role="radio" aria-checked="false">No thanks</button>
+              <button type="button" class="find-ride-opt active" data-val="any" role="radio" aria-checked="true">Don't mind</button>
+              <button type="button" class="find-ride-opt" data-val="yes" role="radio" aria-checked="false">Yes please</button>
+              <button type="button" class="find-ride-opt" data-val="no" role="radio" aria-checked="false">No thanks</button>
             </div>
           </div>
           <div class="find-ride-field">
             <span class="find-ride-label">Difficulty</span>
             <div class="find-ride-options" id="fmrDifficulty" role="radiogroup" aria-label="Difficulty preference">
-              <button class="find-ride-opt" data-val="easy" role="radio" aria-checked="false">Easy</button>
-              <button class="find-ride-opt active" data-val="moderate" role="radio" aria-checked="true">Moderate</button>
-              <button class="find-ride-opt" data-val="hard" role="radio" aria-checked="false">Challenge</button>
+              <button type="button" class="find-ride-opt" data-val="easy" role="radio" aria-checked="false">Easy</button>
+              <button type="button" class="find-ride-opt active" data-val="moderate" role="radio" aria-checked="true">Moderate</button>
+              <button type="button" class="find-ride-opt" data-val="hard" role="radio" aria-checked="false">Challenge</button>
             </div>
           </div>
           <div class="find-ride-field">
             <span class="find-ride-label">Route type</span>
             <div class="find-ride-options" id="fmrType" role="radiogroup" aria-label="Route type preference">
-              <button class="find-ride-opt active" data-val="any" role="radio" aria-checked="true">Any</button>
-              <button class="find-ride-opt" data-val="Road" role="radio" aria-checked="false">Road</button>
-              <button class="find-ride-opt" data-val="MTB" role="radio" aria-checked="false">MTB</button>
-              <button class="find-ride-opt" data-val="Gravel" role="radio" aria-checked="false">Gravel</button>
+              <button type="button" class="find-ride-opt active" data-val="any" role="radio" aria-checked="true">Any</button>
+              <button type="button" class="find-ride-opt" data-val="Road" role="radio" aria-checked="false">Road</button>
+              <button type="button" class="find-ride-opt" data-val="MTB" role="radio" aria-checked="false">MTB</button>
+              <button type="button" class="find-ride-opt" data-val="Gravel" role="radio" aria-checked="false">Gravel</button>
             </div>
           </div>
           <div class="find-ride-field">
             <span class="find-ride-label">Busway</span>
             <div class="find-ride-options" id="fmrBusway" role="radiogroup" aria-label="Busway preference">
-              <button class="find-ride-opt active" data-val="any" role="radio" aria-checked="true">Don't mind</button>
-              <button class="find-ride-opt" data-val="avoid" role="radio" aria-checked="false">Avoid</button>
+              <button type="button" class="find-ride-opt active" data-val="any" role="radio" aria-checked="true">Don't mind</button>
+              <button type="button" class="find-ride-opt" data-val="avoid" role="radio" aria-checked="false">Avoid</button>
             </div>
           </div>
         </div>
         <div class="find-ride-actions">
-          <button class="find-ride-btn" id="fmrSearch">🔍 Find routes</button>
-          <button class="find-ride-reset" id="fmrReset">Reset all</button>
+          <button type="button" class="find-ride-btn" id="fmrSearch">🔍 Find routes</button>
+          <button type="button" class="find-ride-reset" id="fmrReset">Reset all</button>
           <span class="find-ride-result-msg" id="fmrResultMsg"></span>
         </div>
       </div>
@@ -174,7 +175,7 @@
   <div style="max-width:1280px;margin:0 auto">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem">
       <strong style="color:#2CBCB3;font-size:0.85rem;">🔧 Debug Panel — remove once working</strong>
-      <button id="debugHideBtn" style="background:rgba(255,255,255,0.1);border:none;color:white;padding:0.2rem 0.6rem;border-radius:4px;cursor:pointer;font-size:0.75rem">✕ Hide</button>
+      <button type="button" id="debugHideBtn" style="background:rgba(255,255,255,0.1);border:none;color:white;padding:0.2rem 0.6rem;border-radius:4px;cursor:pointer;font-size:0.75rem">✕ Hide</button>
     </div>
     <div id="debugLog" style="display:flex;flex-direction:column;gap:0.3rem;"></div>
   </div>
@@ -185,7 +186,7 @@
 
   <!-- Sidebar -->
   <aside class="sidebar">
-    <button class="mobile-filter-toggle" id="filterToggle">
+    <button type="button" class="mobile-filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="sidebarBody">
       ⚙️ Filter Routes
       <span id="activeFilterCount">0</span>
     </button>
@@ -198,7 +199,7 @@
       <div style="padding-top:0.75rem">
         <!-- Region -->
         <div class="filter-group">
-          <span class="filter-label">Region</span>
+          <label class="filter-label" for="regionSelect">Region</label>
           <select class="sort-select" id="regionSelect">
             <option value="Cambridge Core" selected>Cambridge Core</option>
             <option value="all">All Regions</option>
@@ -208,11 +209,11 @@
         <!-- Type -->
         <div class="filter-group">
           <span class="filter-label">Type</span>
-          <div class="toggle-group" id="typeToggle">
-            <button class="toggle-btn active" data-val="all">All</button>
-            <button class="toggle-btn" data-val="Road">🚴 Road</button>
-            <button class="toggle-btn" data-val="MTB">🚵 MTB</button>
-            <button class="toggle-btn" data-val="Gravel">🏕️ Gravel</button>
+          <div class="toggle-group" id="typeToggle" role="group" aria-label="Route type filter">
+            <button type="button" class="toggle-btn active" data-val="all" aria-pressed="true">All</button>
+            <button type="button" class="toggle-btn" data-val="Road" aria-pressed="false">🚴 Road</button>
+            <button type="button" class="toggle-btn" data-val="MTB" aria-pressed="false">🚵 MTB</button>
+            <button type="button" class="toggle-btn" data-val="Gravel" aria-pressed="false">🏕️ Gravel</button>
           </div>
         </div>
 
@@ -221,17 +222,17 @@
           <span class="filter-label">Distance (miles)</span>
           <div class="range-group">
             <div class="range-row">
-              <span style="font-size:0.7rem;color:var(--grey-400);width:24px;flex-shrink:0">Min</span>
-              <button class="stepper-btn" data-range-id="distMin" data-range-step="-1" style="width:24px;height:24px;font-size:0.9rem;flex-shrink:0">−</button>
-              <input type="range" id="distMin" min="0" max="160" value="0" step="1">
-              <button class="stepper-btn" data-range-id="distMin" data-range-step="1" style="width:24px;height:24px;font-size:0.9rem;flex-shrink:0">+</button>
+              <span class="range-row-tag">Min</span>
+              <button type="button" class="stepper-btn sidebar-stepper" data-range-id="distMin" data-range-step="-1" aria-label="Decrease minimum distance by 1 mile">−</button>
+              <input type="range" id="distMin" min="0" max="160" value="0" step="1" aria-label="Minimum distance in miles">
+              <button type="button" class="stepper-btn sidebar-stepper" data-range-id="distMin" data-range-step="1" aria-label="Increase minimum distance by 1 mile">+</button>
               <span class="range-val" id="distMinVal">0 mi</span>
             </div>
             <div class="range-row">
-              <span style="font-size:0.7rem;color:var(--grey-400);width:24px;flex-shrink:0">Max</span>
-              <button class="stepper-btn" data-range-id="distMax" data-range-step="-5" style="width:24px;height:24px;font-size:0.9rem;flex-shrink:0">−</button>
-              <input type="range" id="distMax" min="0" max="160" value="160" step="5">
-              <button class="stepper-btn" data-range-id="distMax" data-range-step="5" style="width:24px;height:24px;font-size:0.9rem;flex-shrink:0">+</button>
+              <span class="range-row-tag">Max</span>
+              <button type="button" class="stepper-btn sidebar-stepper" data-range-id="distMax" data-range-step="-5" aria-label="Decrease maximum distance by 5 miles">−</button>
+              <input type="range" id="distMax" min="0" max="160" value="160" step="5" aria-label="Maximum distance in miles">
+              <button type="button" class="stepper-btn sidebar-stepper" data-range-id="distMax" data-range-step="5" aria-label="Increase maximum distance by 5 miles">+</button>
               <span class="range-val" id="distMaxVal">160 mi</span>
             </div>
           </div>
@@ -242,17 +243,17 @@
           <span class="filter-label">Ascent (metres)</span>
           <div class="range-group">
             <div class="range-row">
-              <span style="font-size:0.7rem;color:var(--grey-400);width:24px;flex-shrink:0">Min</span>
-              <button class="stepper-btn" data-range-id="ascentMin" data-range-step="-50" style="width:24px;height:24px;font-size:0.9rem;flex-shrink:0">−</button>
-              <input type="range" id="ascentMin" min="0" max="1000" value="0" step="10">
-              <button class="stepper-btn" data-range-id="ascentMin" data-range-step="50" style="width:24px;height:24px;font-size:0.9rem;flex-shrink:0">+</button>
+              <span class="range-row-tag">Min</span>
+              <button type="button" class="stepper-btn sidebar-stepper" data-range-id="ascentMin" data-range-step="-50" aria-label="Decrease minimum ascent by 50 metres">−</button>
+              <input type="range" id="ascentMin" min="0" max="4000" value="0" step="10" aria-label="Minimum ascent in metres">
+              <button type="button" class="stepper-btn sidebar-stepper" data-range-id="ascentMin" data-range-step="50" aria-label="Increase minimum ascent by 50 metres">+</button>
               <span class="range-val" id="ascentMinVal">0 m</span>
             </div>
             <div class="range-row">
-              <span style="font-size:0.7rem;color:var(--grey-400);width:24px;flex-shrink:0">Max</span>
-              <button class="stepper-btn" data-range-id="ascentMax" data-range-step="-100" style="width:24px;height:24px;font-size:0.9rem;flex-shrink:0">−</button>
-              <input type="range" id="ascentMax" min="0" max="4000" value="4000" step="25">
-              <button class="stepper-btn" data-range-id="ascentMax" data-range-step="100" style="width:24px;height:24px;font-size:0.9rem;flex-shrink:0">+</button>
+              <span class="range-row-tag">Max</span>
+              <button type="button" class="stepper-btn sidebar-stepper" data-range-id="ascentMax" data-range-step="-100" aria-label="Decrease maximum ascent by 100 metres">−</button>
+              <input type="range" id="ascentMax" min="0" max="4000" value="4000" step="25" aria-label="Maximum ascent in metres">
+              <button type="button" class="stepper-btn sidebar-stepper" data-range-id="ascentMax" data-range-step="100" aria-label="Increase maximum ascent by 100 metres">+</button>
               <span class="range-val" id="ascentMaxVal">4000 m</span>
             </div>
           </div>
@@ -261,16 +262,16 @@
         <!-- Direction -->
         <div class="filter-group">
           <span class="filter-label">Direction</span>
-          <div class="compass-rose" id="dirChecks">
+          <div class="compass-rose" id="dirChecks" role="group" aria-label="Direction from Swavesey HQ">
             <div class="compass-ring"></div>
-            <button class="compass-point cp-n"  data-dir="N"  aria-label="North"     aria-pressed="true">N</button>
-            <button class="compass-point cp-ne" data-dir="NE" aria-label="Northeast"  aria-pressed="true">NE</button>
-            <button class="compass-point cp-e"  data-dir="E"  aria-label="East"       aria-pressed="true">E</button>
-            <button class="compass-point cp-se" data-dir="SE" aria-label="Southeast"  aria-pressed="true">SE</button>
-            <button class="compass-point cp-s"  data-dir="S"  aria-label="South"      aria-pressed="true">S</button>
-            <button class="compass-point cp-sw" data-dir="SW" aria-label="Southwest"  aria-pressed="true">SW</button>
-            <button class="compass-point cp-w"  data-dir="W"  aria-label="West"       aria-pressed="true">W</button>
-            <button class="compass-point cp-nw" data-dir="NW" aria-label="Northwest"  aria-pressed="true">NW</button>
+            <button type="button" class="compass-point cp-n"  data-dir="N"  aria-label="North"     aria-pressed="true">N</button>
+            <button type="button" class="compass-point cp-ne" data-dir="NE" aria-label="Northeast"  aria-pressed="true">NE</button>
+            <button type="button" class="compass-point cp-e"  data-dir="E"  aria-label="East"       aria-pressed="true">E</button>
+            <button type="button" class="compass-point cp-se" data-dir="SE" aria-label="Southeast"  aria-pressed="true">SE</button>
+            <button type="button" class="compass-point cp-s"  data-dir="S"  aria-label="South"      aria-pressed="true">S</button>
+            <button type="button" class="compass-point cp-sw" data-dir="SW" aria-label="Southwest"  aria-pressed="true">SW</button>
+            <button type="button" class="compass-point cp-w"  data-dir="W"  aria-label="West"       aria-pressed="true">W</button>
+            <button type="button" class="compass-point cp-nw" data-dir="NW" aria-label="Northwest"  aria-pressed="true">NW</button>
             <div class="compass-center"></div>
           </div>
         </div>
@@ -278,10 +279,10 @@
         <!-- Map display -->
         <div class="filter-group">
           <span class="filter-label">Map display</span>
-          <div class="toggle-group" id="mapDisplayToggle">
-            <button class="toggle-btn active" data-val="all">All</button>
-            <button class="toggle-btn" data-val="routes">🚴 Routes</button>
-            <button class="toggle-btn" data-val="cafes">🍳 Cafés</button>
+          <div class="toggle-group" id="mapDisplayToggle" role="group" aria-label="Map display">
+            <button type="button" class="toggle-btn active" data-val="all" aria-pressed="true">All</button>
+            <button type="button" class="toggle-btn" data-val="routes" aria-pressed="false">🚴 Routes</button>
+            <button type="button" class="toggle-btn" data-val="cafes" aria-pressed="false">🍳 Cafés</button>
           </div>
         </div>
 
@@ -289,23 +290,62 @@
         <div class="filter-group">
           <span class="filter-label">Options</span>
           <div class="switch-row">
-            <span class="switch-label">🚌 Exclude busway</span>
+            <label for="buswayToggle" class="switch-label">🚌 Exclude busway</label>
             <label class="switch">
-              <input type="checkbox" id="buswayToggle">
+              <input type="checkbox" id="buswayToggle" aria-label="Exclude busway">
               <span class="switch-track"></span>
             </label>
           </div>
           <span class="filter-label" style="margin-top:0.5rem">Road closures</span>
-          <div class="toggle-group" id="closureModeToggle">
-            <button class="toggle-btn" data-val="off">Off</button>
-            <button class="toggle-btn active" data-val="closures">Closures</button>
-            <button class="toggle-btn" data-val="all">All</button>
+          <div class="toggle-group" id="closureModeToggle" role="group" aria-label="Road closures display">
+            <button type="button" class="toggle-btn" data-val="off" aria-pressed="false">Off</button>
+            <button type="button" class="toggle-btn active" data-val="closures" aria-pressed="true">Closures</button>
+            <button type="button" class="toggle-btn" data-val="all" aria-pressed="false">All</button>
           </div>
+        </div>
+
+        <!-- Route Overlap -->
+        <div class="filter-group overlap-filter-group">
+          <span class="filter-label">Route Overlap</span>
+          <div class="switch-row">
+            <label for="overlapToggle" class="switch-label">🔀 Detect route overlaps</label>
+            <label class="switch">
+              <input type="checkbox" id="overlapToggle" checked aria-label="Detect route overlaps">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="switch-row">
+            <label for="overlapOnlyToggle" class="switch-label">Overlapping only</label>
+            <label class="switch">
+              <input type="checkbox" id="overlapOnlyToggle" aria-label="Overlapping only">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="overlap-input-row">
+            <label class="overlap-sub-label" for="overlapIgnoreMiles">Initial ignore (miles)</label>
+            <input type="number" class="overlap-num-input" id="overlapIgnoreMiles" min="0" max="50" step="0.5" value="2">
+          </div>
+          <span class="overlap-sub-label">Overlap window</span>
+          <div class="toggle-group overlap-preset-group" id="overlapWindowPresets" role="group" aria-label="Overlap window threshold">
+            <button type="button" class="toggle-btn overlap-win-btn active" data-overlap-window="5" aria-pressed="true">5 mi</button>
+            <button type="button" class="toggle-btn overlap-win-btn" data-overlap-window="15" aria-pressed="false">15 mi</button>
+            <button type="button" class="toggle-btn overlap-win-btn" data-overlap-window="20" aria-pressed="false">20 mi</button>
+          </div>
+          <div class="overlap-input-row">
+            <label class="overlap-sub-label" for="overlapWindowCustom">Custom window (miles)</label>
+            <input type="number" class="overlap-num-input" id="overlapWindowCustom" min="0.5" max="200" step="0.5" value="5">
+          </div>
+          <span class="overlap-sub-label">Overlap mode</span>
+          <div class="toggle-group" id="overlapModeToggle" role="group" aria-label="Overlap calculation mode">
+            <button type="button" class="toggle-btn active" data-overlap-mode="contiguous" aria-pressed="true">Contiguous</button>
+            <button type="button" class="toggle-btn" data-overlap-mode="cumulative" aria-pressed="false">Total shared</button>
+          </div>
+          <div class="overlap-status" id="overlapStatus" role="status" aria-live="polite"></div>
         </div>
 
         <!-- Sort -->
         <div class="filter-group">
-          <span class="filter-label">Sort by</span>
+          <label class="filter-label" for="sortSelect">Sort by</label>
           <select class="sort-select" id="sortSelect">
             <option value="name">Name A–Z</option>
             <option value="dist_asc">Distance ↑</option>
@@ -315,11 +355,11 @@
           </select>
         </div>
 
-        <button class="reset-btn" id="resetBtn">↺ Reset all filters</button>
-        <button class="reset-btn" id="refreshDataBtn" style="margin-top:0.4rem;font-size:0.72rem;">
+        <button type="button" class="reset-btn" id="resetBtn">↺ Reset all filters</button>
+        <button type="button" class="reset-btn" id="refreshDataBtn" style="margin-top:0.4rem;font-size:0.72rem;">
           🔄 Refresh route data
         </button>
-        <div id="cacheAge" style="font-size:0.68rem;color:var(--grey-400);text-align:center;margin-top:0.4rem;"></div>
+        <div id="cacheAge" style="font-size:0.68rem;color:var(--grey-500);text-align:center;margin-top:0.4rem;"></div>
       </div>
     </div>
   </aside>
@@ -329,14 +369,14 @@
 
     <!-- Mobile quick actions (visible only on small screens) -->
     <div class="mobile-quick-actions">
-      <button class="quick-btn" id="mobileResetBtn">↺ Reset filters</button>
-      <button class="quick-btn" id="mobileRefreshBtn">🔄 Refresh data</button>
+      <button type="button" class="quick-btn" id="mobileResetBtn">↺ Reset filters</button>
+      <button type="button" class="quick-btn" id="mobileRefreshBtn">🔄 Refresh data</button>
     </div>
 
     <!-- View toggle tabs -->
-    <div class="view-tabs">
-      <button class="view-tab active" id="tabList" data-view="list">📋 List</button>
-      <button class="view-tab"        id="tabMap"  data-view="map">🗺️ Map</button>
+    <div class="view-tabs" role="tablist" aria-label="Route view mode">
+      <button type="button" class="view-tab active" id="tabList" data-view="list" role="tab" aria-selected="true" aria-controls="listPanel">📋 List</button>
+      <button type="button" class="view-tab"        id="tabMap"  data-view="map"  role="tab" aria-selected="false" aria-controls="masterMapPanel">🗺️ Map</button>
     </div>
 
     <!-- List view -->
@@ -362,14 +402,14 @@
 <!-- ── COMPARISON BAR & MODAL ─────────────────────────────────────── -->
 <div class="compare-bar" id="compareBar">
   <div class="compare-bar-chips" id="compareChips"></div>
-  <button class="compare-bar-btn" id="compareBtn" disabled>Compare →</button>
+  <button type="button" class="compare-bar-btn" id="compareBtn" disabled>Compare →</button>
 </div>
 
-<div class="compare-overlay" id="compareOverlay">
-  <div class="compare-modal" id="compareModal">
+<div class="compare-overlay" id="compareOverlay" aria-hidden="true">
+  <div class="compare-modal" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle" tabindex="-1">
     <div class="compare-header">
-      <h3>Route Comparison</h3>
-      <button class="compare-close" id="compareClose" aria-label="Close comparison">✕</button>
+      <h3 id="compareModalTitle">Route Comparison</h3>
+      <button type="button" class="compare-close" id="compareClose" aria-label="Close comparison">✕</button>
     </div>
     <div id="compareBody"></div>
   </div>
@@ -379,7 +419,7 @@
 <footer class="site-footer">
   SOCC — Swavesey & Over Cycling Club &nbsp;|&nbsp;
   Route data maintained by club organisers &nbsp;|&nbsp;
-  Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,0.55)">OpenStreetMap</a> contributors
+  Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,0.85)">OpenStreetMap</a> contributors
 </footer>
 
 <!-- ─── SCRIPTS ──────────────────────────────────────────────────── -->

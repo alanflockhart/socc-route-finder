@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build:overlap-index": "node scripts/build-overlap-index.mjs",
+    "prebuild": "npm run build:overlap-index",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",

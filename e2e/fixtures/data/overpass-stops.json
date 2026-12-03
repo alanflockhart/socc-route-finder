@@ -1,0 +1,39 @@
+{
+  "version": 0.6,
+  "elements": [
+    {
+      "type": "node",
+      "id": 1001,
+      "lat": 52.3500,
+      "lon": -0.0500,
+      "tags": {
+        "name": "Fenstanton Bakery",
+        "amenity": "cafe",
+        "opening_hours": "Mo-Su 08:00-16:00",
+        "website": "https://example.com/fenstanton-bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1002,
+      "lat": 52.3782,
+      "lon": -0.0907,
+      "tags": {
+        "name": "Old Hurst Farm Cafe",
+        "amenity": "cafe",
+        "opening_hours": "Tu-Su 09:00-16:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2001,
+      "lat": 52.3300,
+      "lon": -0.0700,
+      "tags": {
+        "name": "Riverside Pub & Tea",
+        "amenity": "pub",
+        "opening_hours": "Mo-Su 11:00-22:00"
+      }
+    }
+  ]
+}

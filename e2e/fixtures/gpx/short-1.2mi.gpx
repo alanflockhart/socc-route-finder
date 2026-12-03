@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="SOCC Test Fixture" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Short Village Spin (1.2)</name></metadata>
+  <trk><name>Short Village Spin (1.2)</name><trkseg>
+    <trkpt lat="52.306300" lon="-0.000400"><ele>15.0</ele></trkpt>
+    <trkpt lat="52.307024" lon="-0.000400"><ele>13.0</ele></trkpt>
+    <trkpt lat="52.307748" lon="-0.000400"><ele>13.9</ele></trkpt>
+    <trkpt lat="52.308472" lon="-0.000400"><ele>14.7</ele></trkpt>
+    <trkpt lat="52.309196" lon="-0.000400"><ele>15.4</ele></trkpt>
+    <trkpt lat="52.309920" lon="-0.000400"><ele>15.8</ele></trkpt>
+    <trkpt lat="52.310644" lon="-0.000400"><ele>16.0</ele></trkpt>
+    <trkpt lat="52.311368" lon="-0.000400"><ele>15.9</ele></trkpt>
+    <trkpt lat="52.312093" lon="-0.000400"><ele>15.6</ele></trkpt>
+    <trkpt lat="52.312817" lon="-0.000400"><ele>15.1</ele></trkpt>
+    <trkpt lat="52.313541" lon="-0.000400"><ele>14.4</ele></trkpt>
+    <trkpt lat="52.314265" lon="-0.000400"><ele>13.5</ele></trkpt>
+    <trkpt lat="52.314989" lon="-0.000400"><ele>12.6</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.000784"><ele>11.0</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.001968"><ele>11.2</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.003153"><ele>11.5</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.004337"><ele>12.0</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.005521"><ele>12.7</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.006705"><ele>13.4</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.007889"><ele>14.1</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.009074"><ele>14.9</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.010258"><ele>15.5</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.011442"><ele>16.1</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.012626"><ele>16.6</ele></trkpt>
+    <trkpt lat="52.314989" lon="0.013810"><ele>16.9</ele></trkpt>
+  </trkseg></trk>
+</gpx>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="SOCC Test Fixture" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Route Points Only (5)</name></metadata>
+  <rte><name>Route Points Only (5)</name>
+    <rtept lat="52.306300" lon="-0.000400"><ele>15.0</ele></rtept>
+    <rtept lat="52.307324" lon="0.001275"><ele>15.2</ele></rtept>
+    <rtept lat="52.308348" lon="0.002949"><ele>15.4</ele></rtept>
+    <rtept lat="52.309372" lon="0.004624"><ele>15.6</ele></rtept>
+    <rtept lat="52.310396" lon="0.006299"><ele>15.8</ele></rtept>
+    <rtept lat="52.311420" lon="0.007974"><ele>16.0</ele></rtept>
+    <rtept lat="52.312444" lon="0.009648"><ele>16.2</ele></rtept>
+    <rtept lat="52.313468" lon="0.011323"><ele>16.4</ele></rtept>
+    <rtept lat="52.314492" lon="0.012998"><ele>16.6</ele></rtept>
+    <rtept lat="52.315516" lon="0.014672"><ele>16.8</ele></rtept>
+    <rtept lat="52.316540" lon="0.016347"><ele>17.0</ele></rtept>
+    <rtept lat="52.317564" lon="0.018022"><ele>17.2</ele></rtept>
+    <rtept lat="52.318588" lon="0.019697"><ele>17.4</ele></rtept>
+    <rtept lat="52.319612" lon="0.021371"><ele>17.6</ele></rtept>
+    <rtept lat="52.320636" lon="0.023046"><ele>17.8</ele></rtept>
+    <rtept lat="52.321660" lon="0.024721"><ele>18.0</ele></rtept>
+    <rtept lat="52.322684" lon="0.026396"><ele>18.2</ele></rtept>
+    <rtept lat="52.323708" lon="0.028070"><ele>18.4</ele></rtept>
+    <rtept lat="52.324732" lon="0.029745"><ele>18.6</ele></rtept>
+    <rtept lat="52.325756" lon="0.031420"><ele>18.8</ele></rtept>
+    <rtept lat="52.326780" lon="0.033094"><ele>19.0</ele></rtept>
+    <rtept lat="52.327804" lon="0.034769"><ele>19.2</ele></rtept>
+    <rtept lat="52.328828" lon="0.036444"><ele>19.4</ele></rtept>
+    <rtept lat="52.329852" lon="0.038119"><ele>19.6</ele></rtept>
+    <rtept lat="52.330876" lon="0.039793"><ele>19.8</ele></rtept>
+    <rtept lat="52.331900" lon="0.041468"><ele>20.0</ele></rtept>
+    <rtept lat="52.332924" lon="0.043143"><ele>20.2</ele></rtept>
+    <rtept lat="52.333948" lon="0.044817"><ele>20.4</ele></rtept>
+    <rtept lat="52.334972" lon="0.046492"><ele>20.6</ele></rtept>
+    <rtept lat="52.335996" lon="0.048167"><ele>20.8</ele></rtept>
+    <rtept lat="52.337020" lon="0.049842"><ele>21.0</ele></rtept>
+    <rtept lat="52.338044" lon="0.051516"><ele>21.2</ele></rtept>
+    <rtept lat="52.339068" lon="0.053191"><ele>21.4</ele></rtept>
+    <rtept lat="52.340092" lon="0.054866"><ele>21.6</ele></rtept>
+    <rtept lat="52.341116" lon="0.056540"><ele>21.8</ele></rtept>
+    <rtept lat="52.342140" lon="0.058215"><ele>22.0</ele></rtept>
+    <rtept lat="52.343164" lon="0.059890"><ele>22.2</ele></rtept>
+    <rtept lat="52.344188" lon="0.061565"><ele>22.4</ele></rtept>
+    <rtept lat="52.345212" lon="0.063239"><ele>22.6</ele></rtept>
+    <rtept lat="52.346236" lon="0.064914"><ele>22.8</ele></rtept>
+    <rtept lat="52.347260" lon="0.066589"><ele>23.0</ele></rtept>
+    <rtept lat="52.348284" lon="0.068264"><ele>23.2</ele></rtept>
+    <rtept lat="52.349308" lon="0.069938"><ele>23.4</ele></rtept>
+    <rtept lat="52.350332" lon="0.071613"><ele>23.6</ele></rtept>
+    <rtept lat="52.351356" lon="0.073288"><ele>23.8</ele></rtept>
+    <rtept lat="52.352380" lon="0.074962"><ele>24.0</ele></rtept>
+    <rtept lat="52.353404" lon="0.076637"><ele>24.2</ele></rtept>
+    <rtept lat="52.354428" lon="0.078312"><ele>24.4</ele></rtept>
+    <rtept lat="52.355452" lon="0.079987"><ele>24.6</ele></rtept>
+    <rtept lat="52.356476" lon="0.081661"><ele>24.8</ele></rtept>
+    <rtept lat="52.357500" lon="0.083336"><ele>25.0</ele></rtept>
+  </rte>
+</gpx>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="SOCC Test Fixture" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Johnson's &amp; Friends (45)</name></metadata>
+  <trk><name>Johnson's &amp; Friends (45)</name><trkseg>
+    <trkpt lat="52.306300" lon="-0.000400"><ele>15.0</ele></trkpt>
+    <trkpt lat="52.307748" lon="-0.000400"><ele>15.3</ele></trkpt>
+    <trkpt lat="52.309196" lon="-0.000400"><ele>15.6</ele></trkpt>
+    <trkpt lat="52.310644" lon="-0.000400"><ele>15.9</ele></trkpt>
+    <trkpt lat="52.312093" lon="-0.000400"><ele>16.2</ele></trkpt>
+    <trkpt lat="52.313541" lon="-0.000400"><ele>16.5</ele></trkpt>
+    <trkpt lat="52.314989" lon="-0.000400"><ele>16.8</ele></trkpt>
+    <trkpt lat="52.316437" lon="-0.000400"><ele>17.1</ele></trkpt>
+    <trkpt lat="52.317885" lon="-0.000400"><ele>17.4</ele></trkpt>
+    <trkpt lat="52.319333" lon="-0.000400"><ele>17.7</ele></trkpt>
+    <trkpt lat="52.320781" lon="-0.000400"><ele>18.0</ele></trkpt>
+    <trkpt lat="52.322230" lon="-0.000400"><ele>18.3</ele></trkpt>
+    <trkpt lat="52.323678" lon="-0.000400"><ele>18.6</ele></trkpt>
+    <trkpt lat="52.325126" lon="-0.000400"><ele>18.9</ele></trkpt>
+    <trkpt lat="52.326574" lon="-0.000400"><ele>19.2</ele></trkpt>
+    <trkpt lat="52.328022" lon="-0.000400"><ele>19.5</ele></trkpt>
+    <trkpt lat="52.329470" lon="-0.000400"><ele>19.8</ele></trkpt>
+    <trkpt lat="52.330918" lon="-0.000400"><ele>20.1</ele></trkpt>
+    <trkpt lat="52.332367" lon="-0.000400"><ele>20.4</ele></trkpt>
+    <trkpt lat="52.333815" lon="-0.000400"><ele>20.7</ele></trkpt>
+    <trkpt lat="52.335263" lon="-0.000400"><ele>21.0</ele></trkpt>
+    <trkpt lat="52.336711" lon="-0.000400"><ele>21.3</ele></trkpt>
+    <trkpt lat="52.338159" lon="-0.000400"><ele>21.6</ele></trkpt>
+    <trkpt lat="52.339607" lon="-0.000400"><ele>21.9</ele></trkpt>
+    <trkpt lat="52.341055" lon="-0.000400"><ele>22.2</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.000400"><ele>22.5</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.002768"><ele>21.8</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.005137"><ele>21.6</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.007505"><ele>21.4</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.009874"><ele>21.2</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.012242"><ele>21.0</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.014610"><ele>20.8</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.016979"><ele>20.6</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.019347"><ele>20.4</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.021716"><ele>20.2</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.024084"><ele>20.0</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.026453"><ele>19.8</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.028821"><ele>19.6</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.031189"><ele>19.4</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.033558"><ele>19.2</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.035926"><ele>19.0</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.038295"><ele>18.8</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.040663"><ele>18.6</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.043031"><ele>18.4</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.045400"><ele>18.2</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.047768"><ele>18.0</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.050137"><ele>17.8</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.052505"><ele>17.6</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.054873"><ele>17.4</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.057242"><ele>17.2</ele></trkpt>
+    <trkpt lat="52.342504" lon="-0.059610"><ele>17.0</ele></trkpt>
+  </trkseg></trk>
+</gpx>

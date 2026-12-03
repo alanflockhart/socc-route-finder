@@ -30,7 +30,9 @@
       --grey-50:    #f7f9fa;
       --grey-100:   #eef1f5;
       --grey-200:   #dce1e9;
+      --grey-300:   #b8c2d0;
       --grey-400:   #8c97a8;
+      --grey-500:   #5b6778;
       --grey-600:   #4e5d6e;
       --grey-800:   #2a3440;
       --green:      #10b981;
@@ -65,15 +67,18 @@
     }
     a { color: inherit; text-decoration: none; }
     button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
     /* ─── HEADER ─────────────────────────────────────────────────── */
     .site-header {
       background: var(--dark-deep);
-      padding: 0 1.5rem;
-      height: 60px;
+      padding: 0.5rem 1.5rem;
+      min-height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -98,29 +103,33 @@
     }
     .site-header .logo-icon svg { width: 20px; height: 20px; fill: white; }
     .brand-name { font-size: 1.05rem; font-weight: 800; color: white; letter-spacing: 0.02em; }
-    .brand-sub { font-size: 0.65rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+    .brand-sub { font-size: 0.65rem; color: rgba(255,255,255,0.72); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
 
     .header-nav {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.5rem;
     }
     .header-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       background: rgba(44,188,179,0.15);
       color: var(--teal-light);
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 0.3rem 0.75rem;
-      border-radius: 20px;
+      padding: 0.3rem 0.85rem;
+      border-radius: 22px;
       border: 1px solid rgba(44,188,179,0.3);
       transition: var(--transition);
     }
     a.header-tag:hover { background: rgba(44,188,179,0.25); }
     .header-tag.active {
       background: var(--teal);
-      color: white;
+      color: var(--dark-deep);
       border-color: var(--teal);
     }
 
@@ -143,7 +152,7 @@
     .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
     .hero h1 { font-size: clamp(1.3rem, 3.5vw, 2rem); color: white; font-weight: 900; line-height: 1.15; letter-spacing: -0.03em; }
     .hero h1 span { color: var(--teal-light); }
-    .hero-sub { margin-top: 0.4rem; color: rgba(255,255,255,0.55); font-size: 0.85rem; }
+    .hero-sub { margin-top: 0.4rem; color: rgba(255,255,255,0.75); font-size: 0.85rem; }
 
     /* ─── MAIN CONTENT ──────────────────────────────────────────── */
     .app-body {
@@ -196,7 +205,7 @@
     }
     .drop-zone-icon { font-size: 2rem; }
     .drop-zone-text { font-size: 0.85rem; color: var(--grey-600); }
-    .drop-zone-hint { font-size: 0.72rem; color: var(--grey-400); }
+    .drop-zone-hint { font-size: 0.72rem; color: var(--grey-500); }
     .drop-zone input[type="file"] { display: none; }
 
     .url-input-area {
@@ -216,6 +225,7 @@
     }
     .url-input-row input {
       flex: 1;
+      min-height: 44px;
       padding: 0.6rem 0.75rem;
       border: 1px solid var(--grey-200);
       border-radius: var(--radius-sm);
@@ -226,8 +236,9 @@
     }
     .url-input-row input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-dim); }
     .btn-primary {
+      min-height: 44px;
       background: var(--teal);
-      color: white;
+      color: var(--dark-deep);
       font-weight: 700;
       font-size: 0.8rem;
       padding: 0.6rem 1.2rem;
@@ -235,14 +246,14 @@
       white-space: nowrap;
       transition: var(--transition);
     }
-    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-primary:hover { background: var(--teal-light); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* Export guide accordion */
     .export-guide { margin-top: 1rem; }
     .export-guide summary {
       font-size: 0.78rem;
-      color: var(--teal-dark);
+      color: #0f766e;
       cursor: pointer;
       font-weight: 600;
       padding: 0.4rem 0;
@@ -267,7 +278,7 @@
       display: inline-block;
       font-size: 0.65rem;
       background: var(--teal-dim);
-      color: var(--teal-dark);
+      color: #0f766e;
       padding: 0.1rem 0.4rem;
       border-radius: 10px;
       font-weight: 600;
@@ -349,7 +360,7 @@
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--grey-400);
+      color: var(--grey-500);
       margin-top: 0.15rem;
       font-weight: 600;
     }
@@ -368,7 +379,7 @@
     }
     .speed-control label { font-weight: 600; color: var(--grey-600); white-space: nowrap; }
     .speed-control input[type="range"] { flex: 1; accent-color: var(--teal); }
-    .speed-control .speed-val { font-weight: 800; color: var(--teal-dark); min-width: 4.5rem; text-align: right; font-family: var(--font-mono); }
+    .speed-control .speed-val { font-weight: 800; color: #0f766e; min-width: 4.5rem; text-align: right; font-family: var(--font-mono); }
 
     /* Map container */
     .map-wrap {
@@ -394,22 +405,25 @@
       font-weight: 700;
       color: var(--dark);
     }
-    .map-toolbar .toolbar-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .map-toolbar .toolbar-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
     .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 0.3rem 0.6rem;
-      border-radius: 20px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 22px;
       border: 1px solid var(--grey-200);
       background: white;
       color: var(--grey-600);
       cursor: pointer;
       transition: var(--transition);
     }
-    .toggle-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
+    .toggle-btn:hover { border-color: var(--teal); color: #0f766e; }
     .toggle-btn.active {
       background: var(--teal);
-      color: white;
+      color: var(--dark-deep);
       border-color: var(--teal);
     }
     #analyserMap {
@@ -441,7 +455,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--grey-400);
+      color: var(--grey-500);
       font-size: 0.85rem;
     }
 
@@ -497,12 +511,12 @@
     .hour-card .hour-time { font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; }
     .hour-card .hour-icon { font-size: 1.2rem; margin: 0.15rem 0; }
     .hour-card .hour-temp { font-weight: 700; color: var(--dark); }
-    .hour-card .hour-wind { color: var(--grey-400); font-size: 0.65rem; margin-top: 0.15rem; }
-    .hour-card .hour-rain { color: var(--blue); font-size: 0.65rem; }
+    .hour-card .hour-wind { color: var(--grey-500); font-size: 0.65rem; margin-top: 0.15rem; }
+    .hour-card .hour-rain { color: #1d4ed8; font-size: 0.65rem; }
     .weather-loading, .weather-error {
       padding: 1rem;
       text-align: center;
-      color: var(--grey-400);
+      color: var(--grey-500);
       font-size: 0.85rem;
     }
 
@@ -583,7 +597,7 @@
     .osm-cafe-popup .leaflet-popup-close-button {
       top: 6px !important;
       right: 8px !important;
-      color: var(--grey-400) !important;
+      color: var(--grey-500) !important;
       font-size: 18px !important;
       z-index: 10;
     }
@@ -601,16 +615,16 @@
     }
     .osm-cafe-card.osm-pub-card { border-top-color: #16a34a; }
     .osm-cafe-type { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.2rem; }
-    .osm-cafe-type.type-cafe { color: #d97706; }
-    .osm-cafe-type.type-pub  { color: #16a34a; }
+    .osm-cafe-type.type-cafe { color: #b45309; }
+    .osm-cafe-type.type-pub  { color: #15803d; }
     .osm-cafe-name { font-size: 0.82rem; font-weight: 700; color: var(--dark); margin-bottom: 0.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .osm-cafe-location { font-size: 0.72rem; color: var(--grey-600); margin-bottom: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .osm-cafe-stars { color: #d97706; font-size: 0.75rem; margin-bottom: 0.2rem; display: block; letter-spacing: 0.05em; }
+    .osm-cafe-stars { color: #b45309; font-size: 0.75rem; margin-bottom: 0.2rem; display: block; letter-spacing: 0.05em; }
     .osm-cafe-hours { font-size: 0.69rem; color: var(--grey-600); margin-bottom: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .osm-cafe-note { font-size: 0.68rem; color: #92400e; background: #fef3c7; border-radius: 4px; padding: 0.15rem 0.35rem; margin-bottom: 0.2rem; display: inline-block; }
-    .osm-cafe-link { display: block; font-size: 0.72rem; color: var(--teal-dark); margin-bottom: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .osm-cafe-link:hover { color: var(--teal); }
-    .osm-cafe-source { font-size: 0.62rem; color: var(--grey-400); border-top: 1px solid var(--grey-100); padding-top: 0.25rem; margin-top: 0.25rem; }
+    .osm-cafe-link { display: block; font-size: 0.72rem; color: #0f766e; margin-bottom: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .osm-cafe-link:hover { color: var(--dark); text-decoration: underline; }
+    .osm-cafe-source { font-size: 0.62rem; color: var(--grey-500); border-top: 1px solid var(--grey-100); padding-top: 0.25rem; margin-top: 0.25rem; }
 
     /* ─── NEARBY STOP WINDOW SLIDER (inline in map toolbar) ─────── */
     .map-slider-row {
@@ -738,6 +752,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
+      min-height: 44px;
       padding: 0.5rem 1rem;
       border-radius: var(--radius-sm);
       font-size: 0.78rem;
@@ -748,12 +763,12 @@
       cursor: pointer;
       transition: var(--transition);
     }
-    .action-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
+    .action-btn:hover { border-color: var(--teal); color: #0f766e; }
 
     /* ─── FOOTER ─────────────────────────────────────────────────── */
     .site-footer {
       background: var(--dark-deep);
-      color: rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.72);
       text-align: center;
       font-size: 0.72rem;
       padding: 1.5rem;
@@ -763,6 +778,7 @@
 
     /* ─── RESPONSIVE ─────────────────────────────────────────────── */
     @media (max-width: 600px) {
+      .site-header { padding: 0.5rem 1rem; }
       .input-methods { grid-template-columns: 1fr; }
       #analyserMap { height: 300px; }
       .stats-bar { flex-direction: column; }
@@ -773,8 +789,8 @@
       .app-body { padding: 1rem; }
       .speed-control { flex-wrap: wrap; }
       .hour-card { width: 64px; }
-      .header-nav { gap: 0.25rem; }
-      .header-tag { font-size: 0.6rem; padding: 0.25rem 0.5rem; }
+      .header-nav { gap: 0.35rem; }
+      .header-tag { font-size: 0.62rem; padding: 0.25rem 0.65rem; }
     }
     @media (min-width: 601px) and (max-width: 800px) {
       #analyserMap { height: 400px; }
@@ -800,7 +816,7 @@
 <header class="site-header">
   <div class="brand">
     <div class="logo-icon">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm14-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1a4 4 0 1 1 0-8 4 4 0 0 1 0 8ZM12 7.5l-3 3.5h6V9.5l2 1.5H12.5L15 7.5H12Zm-1-1.5h5l-2.5 3H17l3 2.25-3.5.25V13H9.5L8 11h2L12 8l-1-2Z"/>
       </svg>
     </div>
@@ -809,9 +825,10 @@
       <div class="brand-sub">Swavesey & Over Cycling Club</div>
     </div>
   </div>
-  <nav class="header-nav">
+  <nav class="header-nav" aria-label="Primary navigation">
     <a href="index.html" class="header-tag">Route Finder</a>
-    <span class="header-tag active">Route Analyser</span>
+    <span class="header-tag active" aria-current="page">Route Analyser</span>
+    <a href="submit-route.html" class="header-tag">Submit Route</a>
   </nav>
 </header>
 
@@ -842,11 +859,11 @@
       <div class="url-input-area">
         <label for="gpxUrl">Or paste a GPX file URL</label>
         <div class="url-input-row">
-          <input type="url" id="gpxUrl" placeholder="https://example.com/route.gpx" autocomplete="off">
+          <input type="text" inputmode="url" id="gpxUrl" placeholder="https://example.com/route.gpx or gpx/route.gpx" autocomplete="off">
           <button class="btn-primary" id="loadUrlBtn" type="button">Load</button>
         </div>
-        <div style="font-size:0.72rem;color:var(--grey-400);margin-top:0.25rem">
-          Works with any publicly accessible .gpx file URL
+        <div style="font-size:0.72rem;color:var(--grey-500);margin-top:0.25rem">
+          Works with any publicly accessible .gpx file URL or club GPX path
         </div>
       </div>
     </div>
@@ -857,28 +874,28 @@
       <div class="export-guide-content">
         <h4>Garmin Connect <span class="coming-soon">Direct import coming soon</span></h4>
         <ol>
-          <li>Open your course/activity on <a href="https://connect.garmin.com" target="_blank" rel="noopener noreferrer" style="color:var(--teal-dark)">connect.garmin.com</a></li>
+          <li>Open your course/activity on <a href="https://connect.garmin.com" target="_blank" rel="noopener noreferrer" style="color:#0f766e">connect.garmin.com</a></li>
           <li>Click the gear icon (top right) and select "Export to GPX"</li>
           <li>Upload the downloaded .gpx file above</li>
         </ol>
 
         <h4>Komoot <span class="coming-soon">Direct import coming soon</span></h4>
         <ol>
-          <li>Open your tour on <a href="https://www.komoot.com" target="_blank" rel="noopener noreferrer" style="color:var(--teal-dark)">komoot.com</a></li>
+          <li>Open your tour on <a href="https://www.komoot.com" target="_blank" rel="noopener noreferrer" style="color:#0f766e">komoot.com</a></li>
           <li>Click "More" then "Download GPX"</li>
           <li>Upload the downloaded .gpx file above</li>
         </ol>
 
         <h4>Strava</h4>
         <ol>
-          <li>Open the route on <a href="https://www.strava.com" target="_blank" rel="noopener noreferrer" style="color:var(--teal-dark)">strava.com</a></li>
+          <li>Open the route on <a href="https://www.strava.com" target="_blank" rel="noopener noreferrer" style="color:#0f766e">strava.com</a></li>
           <li>Click the "..." menu and select "Export GPX"</li>
           <li>Upload the downloaded .gpx file above</li>
         </ol>
 
         <h4>RideWithGPS</h4>
         <ol>
-          <li>Open the route on <a href="https://ridewithgps.com" target="_blank" rel="noopener noreferrer" style="color:var(--teal-dark)">ridewithgps.com</a></li>
+          <li>Open the route on <a href="https://ridewithgps.com" target="_blank" rel="noopener noreferrer" style="color:#0f766e">ridewithgps.com</a></li>
           <li>Click "Export" and choose GPX Track</li>
           <li>Upload the file, or copy the direct GPX URL and paste above</li>
         </ol>
@@ -927,9 +944,9 @@
       <div class="map-toolbar">
         <span class="route-title" id="routeTitle">Route</span>
         <div class="toolbar-actions">
-          <button class="toggle-btn active" id="closuresToggle" type="button">🚧 Closures</button>
-          <button class="toggle-btn active" id="soccCafesToggle" type="button">☕ SOCC Cafés</button>
-          <button class="toggle-btn active" id="osmCafesToggle" type="button">☕ Nearby Stops</button>
+          <button class="toggle-btn active" id="closuresToggle" type="button" aria-pressed="true">🚧 Closures</button>
+          <button class="toggle-btn active" id="soccCafesToggle" type="button" aria-pressed="true">☕ SOCC Cafés</button>
+          <button class="toggle-btn active" id="osmCafesToggle" type="button" aria-pressed="true">☕ Nearby Stops</button>
         </div>
       </div>
       <!-- Nearby stop window slider — sits between toolbar and map -->
@@ -939,8 +956,8 @@
           <div class="dual-range-track">
             <div class="dual-range-fill" id="cafeRangeFill"></div>
           </div>
-          <input type="range" id="cafeWindowStart" class="dual-range-input" min="0" max="100" step="0.5" value="40">
-          <input type="range" id="cafeWindowEnd"   class="dual-range-input" min="0" max="100" step="0.5" value="75">
+          <input type="range" id="cafeWindowStart" class="dual-range-input" min="0" max="100" step="0.5" value="40" aria-label="Stop window start distance in miles">
+          <input type="range" id="cafeWindowEnd"   class="dual-range-input" min="0" max="100" step="0.5" value="75" aria-label="Stop window end distance in miles">
         </div>
         <span id="cafeWindowLabel" class="cafe-window-label">—</span>
       </div>
@@ -981,7 +998,7 @@
 <footer class="site-footer">
   SOCC — Swavesey & Over Cycling Club &nbsp;|&nbsp;
   Route data maintained by club organisers &nbsp;|&nbsp;
-  Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,0.55)">OpenStreetMap</a> contributors
+  Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,0.85)">OpenStreetMap</a> contributors
 </footer>
 
 <!-- ─── SCRIPTS ──────────────────────────────────────────────────── -->
@@ -989,47 +1006,25 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 
-<script>
+<script type="module">
+import { CONFIG } from './src/js/config.js';
+import { escHtml, safe, safeUrl, normaliseGpxUrl, parseCsvRows } from './src/js/utils.js';
+import {
+  parseGpxText,
+  haversineMetres,
+  calcBearing,
+  bearingToCompass8,
+} from './src/js/gpx-parser.js';
+import { normaliseIncidentGeometry } from './src/js/closures.js';
+
 /* ════════════════════════════════════════════════════════════════════
    CONFIG
    ════════════════════════════════════════════════════════════════════ */
-const CONFIG = {
-  TOMTOM_API_KEY: 'gfJ7YgzD1qiK52uAs0WP2zzb5769eMBC',
+const ANALYSER_CONFIG = {
   DEFAULT_AVG_SPEED_MPH: 18,
   MAX_FORECAST_DAYS: 16,
-  SHEET_ID: '2PACX-1vQflvwcr6Nf1NVyvv45Jt7YWF3fxZO0ecaN8JwMYU4gQeghoYR7eLmkGS7zfSqdlA8VuiIhkQ4eCAYz',
-  CAFES_GID: '2092417686',
-  CAFE_COLUMN_MAP: {
-    'n1': 'route_ref', 'village': 'village', 'name': 'cafe_name',
-    'rating': 'rating', 'notes': 'notes', 'saturday': 'saturday_hours',
-    'sunday opening time': 'sunday_hours', 'lat': 'lat', 'long': 'lon',
-    'website': 'website',
-  },
   CAFE_PROXIMITY_M: 1000,
 };
-
-/* ════════════════════════════════════════════════════════════════════
-   HELPERS
-   ════════════════════════════════════════════════════════════════════ */
-function escHtml(s) {
-  if (s === null || s === undefined || s === false) return '';
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function safe(v) {
-  if (v === null || v === undefined || v === false || v === true) return '';
-  return String(v).trim();
-}
-
-function safeNum(v) {
-  const n = parseFloat(v);
-  return isNaN(n) ? 0 : n;
-}
-
-function degreesToCompass(deg) {
-  const dirs = ['N','NE','E','SE','S','SW','W','NW'];
-  return dirs[Math.round(deg / 45) % 8];
-}
 
 const WMO_CODES = {
   0: { icon: '☀️', desc: 'Clear sky' },
@@ -1077,125 +1072,6 @@ let osmCafesVisible = true;
 let elevMarker = null;
 let elevSamples = []; // { lat, lon, ele, cumDistKm, routeIdx } — parallel to elevChart data points
 let currentGpxUrl = null;  // for shareable links
-
-/* ════════════════════════════════════════════════════════════════════
-   GPX PARSING
-   ════════════════════════════════════════════════════════════════════ */
-function parseGpxText(xmlText) {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(xmlText, 'application/xml');
-
-  // Check for parse errors
-  const parseErr = doc.querySelector('parsererror');
-  if (parseErr) throw new Error('Invalid GPX file format');
-
-  // Try tracks first, then routes
-  let pointEls = doc.querySelectorAll('trk > trkseg > trkpt');
-  if (pointEls.length === 0) {
-    pointEls = doc.querySelectorAll('rte > rtept');
-  }
-  if (pointEls.length === 0) {
-    throw new Error('No track or route points found in this GPX file');
-  }
-
-  // Extract points
-  const points = [];
-  for (const el of pointEls) {
-    const lat = parseFloat(el.getAttribute('lat'));
-    const lon = parseFloat(el.getAttribute('lon'));
-    if (isNaN(lat) || isNaN(lon)) continue;
-    const eleEl = el.querySelector('ele');
-    const timeEl = el.querySelector('time');
-    points.push({
-      lat, lon,
-      ele: eleEl ? parseFloat(eleEl.textContent) : null,
-      time: timeEl ? timeEl.textContent : null,
-    });
-  }
-
-  if (points.length < 2) {
-    throw new Error('GPX file needs at least 2 valid points');
-  }
-
-  // Route name
-  const nameEl = doc.querySelector('trk > name') || doc.querySelector('rte > name') || doc.querySelector('metadata > name');
-  const name = nameEl ? safe(nameEl.textContent) : 'Uploaded Route';
-
-  // Calculate stats
-  let totalDist = 0;
-  let totalAscent = 0;
-  let totalDescent = 0;
-  let maxElev = -Infinity;
-  let minElev = Infinity;
-  const hasElevation = points.some(p => p.ele !== null);
-
-  // Accumulate elevation changes in same direction, then apply noise threshold.
-  // This avoids discarding real ascent that happens in small increments (dense GPX points).
-  let elevAccum = 0; // accumulated elevation change in current direction
-
-  for (let i = 0; i < points.length; i++) {
-    if (hasElevation && points[i].ele !== null) {
-      if (points[i].ele > maxElev) maxElev = points[i].ele;
-      if (points[i].ele < minElev) minElev = points[i].ele;
-    }
-    if (i > 0) {
-      totalDist += haversine(points[i - 1], points[i]);
-      if (hasElevation && points[i].ele !== null && points[i - 1].ele !== null) {
-        const diff = points[i].ele - points[i - 1].ele;
-        // If same direction as accumulated, keep accumulating
-        if ((elevAccum >= 0 && diff >= 0) || (elevAccum <= 0 && diff <= 0)) {
-          elevAccum += diff;
-        } else {
-          // Direction changed — commit accumulated if above 2m noise threshold
-          if (elevAccum > 2) totalAscent += elevAccum;
-          else if (elevAccum < -2) totalDescent += Math.abs(elevAccum);
-          elevAccum = diff;
-        }
-      }
-    }
-  }
-  // Commit final accumulation
-  if (elevAccum > 2) totalAscent += elevAccum;
-  else if (elevAccum < -2) totalDescent += Math.abs(elevAccum);
-
-  // Bounds
-  const lats = points.map(p => p.lat);
-  const lons = points.map(p => p.lon);
-  const bounds = [
-    [Math.min(...lats), Math.min(...lons)],
-    [Math.max(...lats), Math.max(...lons)],
-  ];
-
-  return {
-    points,
-    name,
-    bounds,
-    hasElevation,
-    totalDist,       // metres
-    totalAscent,     // metres
-    totalDescent,    // metres
-    maxElev: hasElevation ? maxElev : null,
-    minElev: hasElevation ? minElev : null,
-  };
-}
-
-function haversine(a, b) {
-  const R = 6371000;
-  const dLat = (b.lat - a.lat) * Math.PI / 180;
-  const dLon = (b.lon - a.lon) * Math.PI / 180;
-  const sinLat = Math.sin(dLat / 2);
-  const sinLon = Math.sin(dLon / 2);
-  const h = sinLat * sinLat + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * sinLon * sinLon;
-  return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
-}
-
-function calcBearing(a, b) {
-  const dLon = (b.lon - a.lon) * Math.PI / 180;
-  const y = Math.sin(dLon) * Math.cos(b.lat * Math.PI / 180);
-  const x = Math.cos(a.lat * Math.PI / 180) * Math.sin(b.lat * Math.PI / 180) -
-            Math.sin(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.cos(dLon);
-  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-}
 
 /* ════════════════════════════════════════════════════════════════════
    MAP
@@ -1263,16 +1139,18 @@ function displayRoute(route) {
 
   routeLayer = L.layerGroup().addTo(mapInstance);
 
-  // Route polyline
-  const latlngs = route.points.map(p => [p.lat, p.lon]);
-  const polyline = L.polyline(latlngs, {
-    color: '#2CBCB3',
-    weight: 3.5,
-    opacity: 0.9,
-  });
-  polyline.on('mouseover', function() { this.setStyle({ weight: 5, opacity: 1 }); });
-  polyline.on('mouseout', function() { this.setStyle({ weight: 3.5, opacity: 0.9 }); });
-  polyline.addTo(routeLayer);
+  // Route polyline (when >= 2 points)
+  if (route.points.length >= 2) {
+    const latlngs = route.points.map(p => [p.lat, p.lon]);
+    const polyline = L.polyline(latlngs, {
+      color: '#2CBCB3',
+      weight: 3.5,
+      opacity: 0.9,
+    });
+    polyline.on('mouseover', function() { this.setStyle({ weight: 5, opacity: 1 }); });
+    polyline.on('mouseout', function() { this.setStyle({ weight: 3.5, opacity: 0.9 }); });
+    polyline.addTo(routeLayer);
+  }
 
   // Start marker (green)
   const startIcon = L.divIcon({
@@ -1283,21 +1161,29 @@ function displayRoute(route) {
     .bindPopup('<b>Start</b>')
     .addTo(routeLayer);
 
-  // End marker (red)
-  const endPt = route.points[route.points.length - 1];
-  const endIcon = L.divIcon({
-    html: '<div style="background:#ef4444;border:3px solid white;border-radius:50%;width:20px;height:20px;box-shadow:0 2px 6px rgba(0,0,0,.3)"></div>',
-    iconSize: [20, 20], iconAnchor: [10, 10], className: ''
-  });
-  L.marker([endPt.lat, endPt.lon], { icon: endIcon })
-    .bindPopup('<b>End</b>')
-    .addTo(routeLayer);
+  if (route.points.length >= 2) {
+    // End marker (red)
+    const endPt = route.points[route.points.length - 1];
+    const endIcon = L.divIcon({
+      html: '<div style="background:#ef4444;border:3px solid white;border-radius:50%;width:20px;height:20px;box-shadow:0 2px 6px rgba(0,0,0,.3)"></div>',
+      iconSize: [20, 20], iconAnchor: [10, 10], className: ''
+    });
+    L.marker([endPt.lat, endPt.lon], { icon: endIcon })
+      .bindPopup('<b>End</b>')
+      .addTo(routeLayer);
 
-  // Direction arrows
-  addDirectionArrows(routeLayer, route.points);
+    // Direction arrows
+    addDirectionArrows(routeLayer, route.points);
 
-  // Fit map to route
-  mapInstance.fitBounds(route.bounds, { padding: [30, 30] });
+    // Fit map to route
+    const leafletBounds = [
+      [route.bounds.minLat, route.bounds.minLon],
+      [route.bounds.maxLat, route.bounds.maxLon],
+    ];
+    mapInstance.fitBounds(leafletBounds, { padding: [30, 30] });
+  } else {
+    mapInstance.setView([route.points[0].lat, route.points[0].lon], 13);
+  }
 }
 
 function addDirectionArrows(layer, points) {
@@ -1307,11 +1193,11 @@ function addDirectionArrows(layer, points) {
   const colour = '#1B2631';
 
   for (let i = 0; i < points.length - 1; i++) {
-    const d = haversine(points[i], points[i + 1]);
+    const d = haversineMetres(points[i].lat, points[i].lon, points[i + 1].lat, points[i + 1].lon);
     accDist += d;
 
     if (accDist >= ARROW_INTERVAL_M) {
-      const bearing = calcBearing(points[i], points[i + 1]);
+      const bearing = calcBearing(points[i].lat, points[i].lon, points[i + 1].lat, points[i + 1].lon);
       const icon = L.divIcon({
         className: '',
         html: `<svg width="14" height="14" viewBox="0 0 14 14" style="transform:rotate(${bearing}deg); filter: drop-shadow(0 0 1.5px white); opacity:0.85; pointer-events:none; display:block;">
@@ -1330,16 +1216,20 @@ function addDirectionArrows(layer, points) {
    STATS
    ════════════════════════════════════════════════════════════════════ */
 function renderStats(route, avgSpeedMph) {
-  const distMi = route.totalDist / 1609.344;
-  const distKm = route.totalDist / 1000;
-  const timeHrs = distMi / avgSpeedMph;
-  const hrs = Math.floor(timeHrs);
-  const mins = Math.round((timeHrs - hrs) * 60);
+  const distMi = route.totalDistM / 1609.344;
+  const distKm = route.totalDistM / 1000;
+  const timeHrs = avgSpeedMph > 0 ? distMi / avgSpeedMph : 0;
+  let hrs = Math.floor(timeHrs);
+  let mins = Math.round((timeHrs - hrs) * 60);
+  if (mins === 60) {
+    hrs += 1;
+    mins = 0;
+  }
 
   document.getElementById('statDist').textContent = `${distMi.toFixed(1)} mi / ${distKm.toFixed(1)} km`;
   document.getElementById('statTime').textContent = `${hrs}h ${mins}m`;
-  document.getElementById('statAscent').textContent = route.hasElevation ? `${Math.round(route.totalAscent)} m` : 'N/A';
-  document.getElementById('statDescent').textContent = route.hasElevation ? `${Math.round(route.totalDescent)} m` : 'N/A';
+  document.getElementById('statAscent').textContent = route.hasElevation ? `${Math.round(route.totalAscentM)} m` : 'N/A';
+  document.getElementById('statDescent').textContent = route.hasElevation ? `${Math.round(route.totalDescentM)} m` : 'N/A';
   document.getElementById('statMaxElev').textContent = route.maxElev !== null ? `${Math.round(route.maxElev)} m` : 'N/A';
   document.getElementById('statMinElev').textContent = route.minElev !== null ? `${Math.round(route.minElev)} m` : 'N/A';
 }
@@ -1360,20 +1250,30 @@ function buildElevationProfile(route) {
   container.innerHTML = '<canvas id="elevChart"></canvas>';
   const canvas = document.getElementById('elevChart');
 
-  // Build distance-based labels and elevation data
+  // Build distance-based labels and elevation data using true cumulative GPX distance
   const elevData = [];
   const distLabels = [];
-  let cumDist = 0;
 
   // Downsample to ~300 points and record sample metadata for map sync
   elevSamples = [];
   const step = Math.max(1, Math.floor(route.points.length / 300));
   for (let i = 0; i < route.points.length; i += step) {
-    if (i > 0) cumDist += haversine(route.points[Math.max(0, i - step)], route.points[i]);
-    if (route.points[i].ele !== null) {
-      elevData.push(route.points[i].ele);
-      distLabels.push((cumDist / 1000).toFixed(1));
-      elevSamples.push({ lat: route.points[i].lat, lon: route.points[i].lon, ele: route.points[i].ele, cumDistKm: cumDist / 1000, routeIdx: i });
+    const pt = route.points[i];
+    if (pt.ele !== null) {
+      const cumDistKm = pt.cumDistM / 1000;
+      elevData.push(pt.ele);
+      distLabels.push(cumDistKm.toFixed(1));
+      elevSamples.push({ lat: pt.lat, lon: pt.lon, ele: pt.ele, cumDistKm, routeIdx: i });
+    }
+  }
+  const lastIdx = route.points.length - 1;
+  if (lastIdx > 0 && lastIdx % step !== 0) {
+    const lastPt = route.points[lastIdx];
+    if (lastPt.ele !== null) {
+      const cumDistKm = lastPt.cumDistM / 1000;
+      elevData.push(lastPt.ele);
+      distLabels.push(cumDistKm.toFixed(1));
+      elevSamples.push({ lat: lastPt.lat, lon: lastPt.lon, ele: lastPt.ele, cumDistKm, routeIdx: lastIdx });
     }
   }
 
@@ -1468,7 +1368,7 @@ function buildElevationProfile(route) {
         x: {
           position: 'bottom',
           display: true,
-          ticks: { font: { size: 9 }, color: '#8c97a8', maxTicksLimit: 8, callback: (v, i) => distLabels[i] ? distLabels[i] + ' km' : '' },
+          ticks: { font: { size: 9 }, color: '#5b6778', maxTicksLimit: 8, callback: (v, i) => distLabels[i] ? distLabels[i] + ' km' : '' },
           grid: { display: false },
         },
         xMiles: {
@@ -1478,7 +1378,7 @@ function buildElevationProfile(route) {
           display: true,
           ticks: {
             font: { size: 9 },
-            color: '#8c97a8',
+            color: '#5b6778',
             maxTicksLimit: 8,
             callback: (v, i) => milesLabels[i] ? milesLabels[i] + ' mi' : '',
           },
@@ -1486,7 +1386,7 @@ function buildElevationProfile(route) {
         },
         y: {
           display: true,
-          ticks: { font: { size: 9 }, color: '#8c97a8', maxTicksLimit: 5, callback: (v) => v + ' m' },
+          ticks: { font: { size: 9 }, color: '#5b6778', maxTicksLimit: 5, callback: (v) => v + ' m' },
           grid: { color: '#eef0f4' },
         }
       },
@@ -1539,29 +1439,19 @@ async function fetchRouteClosures(route) {
     const incidents = [];
     for (const inc of data.incidents) {
       const props = inc.properties || {};
-      const geom = inc.geometry || {};
-      const coords = geom.coordinates || [];
       const cat = props.iconCategory;
-      if (![6, 7, 8, 9].includes(cat) || coords.length === 0) continue;
+      if (![6, 7, 8, 9].includes(cat)) continue;
+      const norm = normaliseIncidentGeometry(inc.geometry);
+      if (!norm) continue;
 
-      // Check proximity to route
-      let nearRoute = false;
-      for (const coord of coords) {
-        const incLon = Array.isArray(coord[0]) ? coord[0][0] : coord[0];
-        const incLat = Array.isArray(coord[0]) ? coord[0][1] : coord[1];
-        for (const s of samples) {
-          if (Math.abs(incLat - s.lat) < 0.002 && Math.abs(incLon - s.lon) < 0.003) {
-            nearRoute = true;
-            break;
-          }
-        }
-        if (nearRoute) break;
-      }
+      // Check proximity across all flattened points (Point, LineString, MultiLineString)
+      const nearRoute = norm.flatLatLngs.some(([incLat, incLon]) =>
+        samples.some((s) => Math.abs(incLat - s.lat) < 0.002 && Math.abs(incLon - s.lon) < 0.003)
+      );
 
       if (nearRoute) {
         const isClosure = cat === 7 || cat === 8;
         const desc = (props.events && props.events[0] && props.events[0].description) || 'Road incident';
-        const midIdx = Math.floor(coords.length / 2);
         incidents.push({
           isClosure,
           description: desc,
@@ -1569,9 +1459,9 @@ async function fetchRouteClosures(route) {
           to: props.to || '',
           startTime: props.startTime || null,
           endTime: props.endTime || null,
-          midLat: coords[midIdx][1],
-          midLon: coords[midIdx][0],
-          latLngs: coords.map(c => [c[1], c[0]]),
+          midLat: norm.midLat,
+          midLon: norm.midLon,
+          latLngs: norm.latLngs,
         });
       }
     }
@@ -1603,10 +1493,19 @@ function displayClosures(incidents) {
       <div style="font-size:0.8rem;max-width:240px">
         <b>${emoji} ${inc.isClosure ? 'Road Closure' : 'Roadworks'}</b><br>
         ${escHtml(inc.description)}<br>
-        ${inc.from ? `<span style="color:#666">From: ${escHtml(inc.from)}</span><br>` : ''}
-        ${inc.to ? `<span style="color:#666">To: ${escHtml(inc.to)}</span><br>` : ''}
-        ${inc.startTime ? `<span style="color:#999;font-size:0.7rem">Since: ${new Date(inc.startTime).toLocaleDateString('en-GB')}</span>` : ''}
+        ${inc.from ? `<span style="color:#4e5d6e">From: ${escHtml(inc.from)}</span><br>` : ''}
+        ${inc.to ? `<span style="color:#4e5d6e">To: ${escHtml(inc.to)}</span><br>` : ''}
+        ${inc.startTime ? `<span style="color:#5b6778;font-size:0.7rem">Since: ${escHtml(new Date(inc.startTime).toLocaleDateString('en-GB'))}</span>` : ''}
       </div>`;
+
+    if (inc.latLngs && inc.latLngs.length > 0) {
+      L.polyline(inc.latLngs, {
+        color: inc.isClosure ? '#dc2626' : '#f59e0b',
+        weight: 6,
+        opacity: 0.85,
+        dashArray: inc.isClosure ? null : '10 6',
+      }).bindPopup(popupHtml, { maxWidth: 260 }).addTo(closureLayer);
+    }
 
     const marker = L.marker([inc.midLat, inc.midLon], { icon, interactive: true });
     marker.bindPopup(popupHtml, { maxWidth: 260 });
@@ -1677,7 +1576,7 @@ function renderWeather(hours) {
         <div class="hour-time">${escHtml(timeStr)}</div>
         <div class="hour-icon">${h.icon}</div>
         <div class="hour-temp">${h.temp}&deg;C</div>
-        <div class="hour-wind">${degreesToCompass(h.windDir)} ${h.windSpeed} mph</div>
+        <div class="hour-wind">${bearingToCompass8(h.windDir)} ${h.windSpeed} mph</div>
         <div class="hour-rain">${h.rainProb}% rain</div>
       </div>`;
   }
@@ -1719,8 +1618,8 @@ function analyseWind(route, weatherHours) {
   for (const seg of segments) {
     let headDist = 0, tailDist = 0, crossDist = 0, segDist = 0;
     for (let i = 0; i < seg.pts.length - 1; i++) {
-      const d = haversine(seg.pts[i], seg.pts[i + 1]);
-      const bearing = calcBearing(seg.pts[i], seg.pts[i + 1]);
+      const d = haversineMetres(seg.pts[i].lat, seg.pts[i].lon, seg.pts[i + 1].lat, seg.pts[i + 1].lon);
+      const bearing = calcBearing(seg.pts[i].lat, seg.pts[i].lon, seg.pts[i + 1].lat, seg.pts[i + 1].lon);
       // Angle between wind direction (where wind comes FROM) and riding direction
       let angleDiff = Math.abs(avgWindDir - bearing);
       if (angleDiff > 180) angleDiff = 360 - angleDiff;
@@ -1759,7 +1658,7 @@ function analyseWind(route, weatherHours) {
   html += '</div>';
 
   html += '<div class="wind-detail">';
-  html += `Wind: ${degreesToCompass(avgWindDir)} at ${Math.round(avgWindSpeed)} mph (avg riding hours)<br>`;
+  html += `Wind: ${bearingToCompass8(avgWindDir)} at ${Math.round(avgWindSpeed)} mph (avg riding hours)<br>`;
   for (const seg of segResults) {
     const icon = seg.dominant === 'tailwind' ? '🟢' : seg.dominant === 'headwind' ? '🔴' : '🟡';
     html += `${icon} <b>${escHtml(seg.label)}:</b> mostly ${seg.dominant}<br>`;
@@ -1772,35 +1671,23 @@ function analyseWind(route, weatherHours) {
 /* ════════════════════════════════════════════════════════════════════
    NEARBY CAFÉS
    ════════════════════════════════════════════════════════════════════ */
-function smartSplitCSV(line) {
-  const result = []; let cur = ''; let inQ = false;
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i];
-    if (c === '"') { inQ = !inQ; }
-    else if (c === ',' && !inQ) { result.push(cur); cur = ''; }
-    else { cur += c; }
-  }
-  result.push(cur);
-  return result;
-}
-
 function parseCafeCSV(csv) {
-  const lines = csv.trim().split('\n');
-  const rawHeaders = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
+  const rows = parseCsvRows(csv);
+  if (rows.length === 0) return [];
+  const rawHeaders = rows[0].map(h => h.trim());
   const headers = rawHeaders.map(h => {
     const key = h.toLowerCase();
     return CONFIG.CAFE_COLUMN_MAP[key] || h;
   });
-  return lines.slice(1).map(line => {
-    const vals = smartSplitCSV(line);
+  return rows.slice(1).map(vals => {
     const obj = {};
     headers.forEach((h, i) => {
       if (!h) return;
-      let v = (vals[i] || '').replace(/^"|"$/g, '').trim();
+      let v = (vals[i] ?? '').trim();
       const vl = v.toLowerCase();
-      if (vl === 'true' || vl === 'yes' || v === '1') v = true;
-      else if (vl === 'false' || vl === 'no' || v === '0') v = false;
-      else if (!isNaN(v) && v !== '') v = parseFloat(v);
+      if (vl === 'true') v = true;
+      else if (vl === 'false') v = false;
+      else if (v !== '' && !isNaN(Number(v))) v = parseFloat(v);
       obj[h] = v;
     });
     return obj;
@@ -1829,29 +1716,20 @@ async function fetchCafes() {
 }
 
 function filterNearbyCafes(cafes, routePoints) {
-  const maxDist = CONFIG.CAFE_PROXIMITY_M;
+  const maxDist = ANALYSER_CONFIG.CAFE_PROXIMITY_M;
   return cafes.filter(cafe => {
     const cLat = parseFloat(cafe.lat);
     const cLon = parseFloat(cafe.lon);
     // Check against a sample of route points (every 10th for performance)
     for (let i = 0; i < routePoints.length; i += 10) {
       const p = routePoints[i];
-      const dist = haversineM(cLat, cLon, p.lat, p.lon);
+      const dist = haversineMetres(cLat, cLon, p.lat, p.lon);
       if (dist <= maxDist) return true;
     }
     // Also check last point
     const last = routePoints[routePoints.length - 1];
-    return haversineM(cLat, cLon, last.lat, last.lon) <= maxDist;
+    return haversineMetres(cLat, cLon, last.lat, last.lon) <= maxDist;
   });
-}
-
-function haversineM(lat1, lon1, lat2, lon2) {
-  const R = 6371000;
-  const toRad = d => d * Math.PI / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
 function displayCafes(cafes) {
@@ -1867,15 +1745,15 @@ function displayCafes(cafes) {
     const satHrs = escHtml(safe(cafe.saturday_hours));
     const sunHrs = escHtml(safe(cafe.sunday_hours));
     const notes = escHtml(safe(cafe.notes));
-    const website = safe(cafe.website);
+    const website = safeUrl(safe(cafe.website));
 
     let popupHtml = `<div style="min-width:160px"><strong>${name}</strong>`;
-    if (village) popupHtml += `<br><span style="color:#6b7280;font-size:0.85em">${village}</span>`;
+    if (village) popupHtml += `<br><span style="color:#4e5d6e;font-size:0.85em">${village}</span>`;
     if (rating) popupHtml += `<br>⭐ ${escHtml(String(rating))}`;
     if (satHrs) popupHtml += `<br>Sat: ${satHrs}`;
     if (sunHrs) popupHtml += `<br>Sun: ${sunHrs}`;
     if (notes) popupHtml += `<br><em style="font-size:0.85em">${notes}</em>`;
-    if (website) popupHtml += `<br><a href="${escHtml(website)}" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">Website</a>`;
+    if (website) popupHtml += `<br><a href="${escHtml(website)}" target="_blank" rel="noopener noreferrer" style="color:#0f766e">Website</a>`;
     popupHtml += '</div>';
 
     const icon = L.icon({
@@ -1902,39 +1780,24 @@ async function fetchOsmCafes(route, startFrac = 0.40, endFrac = 0.75) {
   const pts = route.points;
   if (pts.length < 2) return [];
 
-  // Build cumulative distances for all points
-  const cumDists = [0];
-  for (let i = 1; i < pts.length; i++) {
-    cumDists.push(cumDists[i - 1] + haversine(pts[i - 1], pts[i]));
-  }
-  const total = route.totalDist;
+  const total = route.totalDistM;
   const lo = total * startFrac;
   const hi = total * endFrac;
 
-  // Collect points in the 40–75% window
-  const windowPts = pts.filter((_, i) => cumDists[i] >= lo && cumDists[i] <= hi);
+  // Collect points in the window using precomputed cumDistM
+  const windowPts = pts.filter(p => p.cumDistM >= lo && p.cumDistM <= hi);
   if (windowPts.length === 0) return [];
 
-  // Sample the window at fixed 500m intervals so there are no blind spots at any radius ≥ 500m.
-  // Fixed-count downsampling (e.g. ÷40) creates gaps proportional to GPX density — a dense
-  // 62km window would produce 1550m spacing, leaving 550m gaps at 1km radius where cafes
-  // could be missed. Distance-based sampling guarantees coverage regardless of GPX density.
-  // POST avoids URL length limits; `around` polyline is far more efficient than a bbox.
   const SAMPLE_SPACING_M = 500;
-  const windowCumDists = pts.reduce((acc, _, i) => {
-    if (cumDists[i] >= lo && cumDists[i] <= hi) acc.push({ pt: pts[i], d: cumDists[i] });
-    return acc;
-  }, []);
-  const samples = [windowCumDists[0].pt];
-  let lastD = windowCumDists[0].d;
-  for (let i = 1; i < windowCumDists.length; i++) {
-    if (windowCumDists[i].d - lastD >= SAMPLE_SPACING_M) {
-      samples.push(windowCumDists[i].pt);
-      lastD = windowCumDists[i].d;
+  const samples = [windowPts[0]];
+  let lastD = windowPts[0].cumDistM;
+  for (let i = 1; i < windowPts.length; i++) {
+    if (windowPts[i].cumDistM - lastD >= SAMPLE_SPACING_M) {
+      samples.push(windowPts[i]);
+      lastD = windowPts[i].cumDistM;
     }
   }
-  // Always include the last point to avoid a gap at the window end
-  const lastWin = windowCumDists[windowCumDists.length - 1].pt;
+  const lastWin = windowPts[windowPts.length - 1];
   if (samples[samples.length - 1] !== lastWin) samples.push(lastWin);
   const coordStr = samples.map(p => `${p.lat},${p.lon}`).join(',');
 
@@ -1978,7 +1841,7 @@ async function fetchOsmCafes(route, startFrac = 0.40, endFrac = 0.75) {
           const sq = (lat - p.lat) ** 2 + (lon - p.lon) ** 2;
           if (sq < minSq) { minSq = sq; nearLat = p.lat; nearLon = p.lon; }
         }
-        const minDist = haversineM(lat, lon, nearLat, nearLon);
+        const minDist = haversineMetres(lat, lon, nearLat, nearLon);
 
         const hours = oh.length > 45 ? oh.slice(0, 43) + '\u2026' : oh;
         const starNum = parseFloat(tags.stars || tags['rating:stars'] || '');
@@ -2056,9 +1919,10 @@ function displayOsmCafes(stops) {
       starsHtml = `<span class="osm-cafe-stars">${'★'.repeat(Math.min(5, full))}${'☆'.repeat(Math.max(0, 5 - full))}</span>`;
     }
 
-    // Website link (own site if known)
-    const websiteHtml = stop.website
-      ? `<a href="${escHtml(stop.website)}" target="_blank" rel="noopener noreferrer" class="osm-cafe-link">🌐 ${escHtml(stop.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`
+    // Website link (own site if known, validated via safeUrl)
+    const validWebsite = safeUrl(stop.website);
+    const websiteHtml = validWebsite
+      ? `<a href="${escHtml(validWebsite)}" target="_blank" rel="noopener noreferrer" class="osm-cafe-link">🌐 ${escHtml(validWebsite.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`
       : '';
 
     // Google search link — uses name + village when available, otherwise name + lat/lon
@@ -2103,17 +1967,22 @@ function displayOsmCafes(stops) {
 let cafeWindowTimer = null;
 
 function initCafeWindow(route) {
-  const totalMiles = route.totalDist / 1609.344;
-  const maxMiles = Math.ceil(totalMiles * 2) / 2; // round up to nearest 0.5 mi
+  const totalMiles = route.totalDistM / 1609.344;
+  const maxMiles = Math.max(0.5, Math.ceil(totalMiles * 2) / 2); // round up to nearest 0.5 mi
   const startEl = document.getElementById('cafeWindowStart');
   const endEl   = document.getElementById('cafeWindowEnd');
 
   startEl.min = 0; startEl.max = maxMiles; startEl.step = 0.5;
   endEl.min   = 0; endEl.max   = maxMiles; endEl.step   = 0.5;
 
-  // Default window: 40–75% of route expressed in miles
-  startEl.value = (Math.round(totalMiles * 0.40 * 2) / 2).toFixed(1);
-  endEl.value   = (Math.round(totalMiles * 0.75 * 2) / 2).toFixed(1);
+  if (totalMiles <= 0) {
+    startEl.value = '0.0';
+    endEl.value = String(maxMiles);
+  } else {
+    // Default window: 40–75% of route expressed in miles
+    startEl.value = (Math.round(totalMiles * 0.40 * 2) / 2).toFixed(1);
+    endEl.value   = (Math.round(totalMiles * 0.75 * 2) / 2).toFixed(1);
+  }
 
   updateCafeWindowFill();
 }
@@ -2140,16 +2009,17 @@ function updateCafeWindowFill() {
 function onCafeWindowInput(movedSlider) {
   const startEl = document.getElementById('cafeWindowStart');
   const endEl   = document.getElementById('cafeWindowEnd');
+  const maxMiles = parseFloat(startEl.max) || 0;
   let startMi = parseFloat(startEl.value);
   let endMi   = parseFloat(endEl.value);
-  const MIN_GAP = 2; // miles
+  const gap = Math.min(2, maxMiles); // miles, bounded by route length
 
-  // Clamp so handles don't cross, maintaining a minimum gap
-  if (movedSlider === 'start' && startMi > endMi - MIN_GAP) {
-    startEl.value = (endMi - MIN_GAP).toFixed(1);
+  // Clamp so handles don't cross, maintaining a minimum gap within [0, maxMiles]
+  if (movedSlider === 'start' && startMi > endMi - gap) {
+    startEl.value = Math.max(0, endMi - gap).toFixed(1);
   }
-  if (movedSlider === 'end' && endMi < startMi + MIN_GAP) {
-    endEl.value = (startMi + MIN_GAP).toFixed(1);
+  if (movedSlider === 'end' && endMi < startMi + gap) {
+    endEl.value = Math.min(maxMiles, startMi + gap).toFixed(1);
   }
 
   updateCafeWindowFill();
@@ -2162,9 +2032,9 @@ function onCafeWindowInput(movedSlider) {
     const prevLabel = btn.innerHTML; // save so we can restore if fetch fails
     btn.innerHTML = '<span class="btn-spinner"></span> Searching…';
     btn.disabled = true;
-    const totalMiles = currentRoute.totalDist / 1609.344;
-    const sf = parseFloat(document.getElementById('cafeWindowStart').value) / totalMiles;
-    const ef = parseFloat(document.getElementById('cafeWindowEnd').value)   / totalMiles;
+    const totalMiles = currentRoute.totalDistM / 1609.344;
+    const sf = totalMiles > 0 ? parseFloat(document.getElementById('cafeWindowStart').value) / totalMiles : 0;
+    const ef = totalMiles > 0 ? parseFloat(document.getElementById('cafeWindowEnd').value) / totalMiles : 1;
     const results = await fetchOsmCafes(currentRoute, Math.max(0, sf), Math.min(1, ef));
     if (results !== null) {
       displayOsmCafes(results);
@@ -2211,8 +2081,8 @@ async function processRoute(gpxText, sourceUrl) {
     // Show analysis section
     document.getElementById('analysisSection').classList.add('visible');
 
-    // Set route title
-    document.getElementById('routeTitle').textContent = escHtml(route.name);
+    // Set route title safely via textContent (no double HTML escaping)
+    document.getElementById('routeTitle').textContent = route.name || 'Uploaded Route';
 
     // Hide loading so map container can be measured by Leaflet
     hideLoading();
@@ -2222,7 +2092,7 @@ async function processRoute(gpxText, sourceUrl) {
     displayRoute(route);
 
     // Render stats
-    const avgSpeed = parseFloat(document.getElementById('speedSlider').value) || CONFIG.DEFAULT_AVG_SPEED_MPH;
+    const avgSpeed = parseFloat(document.getElementById('speedSlider').value) || ANALYSER_CONFIG.DEFAULT_AVG_SPEED_MPH;
     renderStats(route, avgSpeed);
 
     // Build elevation profile
@@ -2244,7 +2114,7 @@ async function processRoute(gpxText, sourceUrl) {
     const dateInput = document.getElementById('weatherDate');
     dateInput.min = today;
     const maxDate = new Date();
-    maxDate.setDate(maxDate.getDate() + CONFIG.MAX_FORECAST_DAYS);
+    maxDate.setDate(maxDate.getDate() + ANALYSER_CONFIG.MAX_FORECAST_DAYS);
     dateInput.max = maxDate.toISOString().slice(0, 10);
 
     const [incidents, weather, allCafes, osmCafes] = await Promise.all([
@@ -2314,10 +2184,14 @@ function resetAnalysis() {
    ════════════════════════════════════════════════════════════════════ */
 function loadFromUrlParams() {
   const params = new URLSearchParams(window.location.search);
-  const gpxUrl = params.get('gpx');
-  if (gpxUrl && gpxUrl.startsWith('https://')) {
-    document.getElementById('gpxUrl').value = gpxUrl;
+  const rawGpxUrl = params.get('gpx');
+  if (!rawGpxUrl) return;
+  const gpxUrl = safeUrl(normaliseGpxUrl(rawGpxUrl));
+  if (gpxUrl) {
+    document.getElementById('gpxUrl').value = rawGpxUrl;
     loadGpxFromUrl(gpxUrl);
+  } else {
+    showError('Invalid or unsafe GPX URL parameter');
   }
 }
 
@@ -2343,7 +2217,7 @@ async function loadGpxFromUrl(url) {
 /* ════════════════════════════════════════════════════════════════════
    EVENT WIRING
    ════════════════════════════════════════════════════════════════════ */
-document.addEventListener('DOMContentLoaded', function() {
+function initAnalyser() {
   const dropZone = document.getElementById('dropZone');
   const fileInput = document.getElementById('fileInput');
   const loadUrlBtn = document.getElementById('loadUrlBtn');
@@ -2393,13 +2267,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // URL load
   loadUrlBtn.addEventListener('click', function() {
-    const url = gpxUrlInput.value.trim();
-    if (!url) { showError('Please enter a URL'); return; }
-    if (!url.startsWith('https://') && !url.startsWith('http://')) {
-      showError('Please enter a valid URL starting with https://');
+    const raw = gpxUrlInput.value.trim();
+    if (!raw) { showError('Please enter a URL'); return; }
+    const normalised = safeUrl(normaliseGpxUrl(raw));
+    if (!normalised) {
+      showError('Please enter a valid GPX URL or club GPX path');
       return;
     }
-    loadGpxFromUrl(url);
+    loadGpxFromUrl(normalised);
   });
   gpxUrlInput.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') loadUrlBtn.click();
@@ -2412,15 +2287,20 @@ document.addEventListener('DOMContentLoaded', function() {
   shareBtn.addEventListener('click', function() {
     if (!currentGpxUrl) return;
     const shareUrl = `${location.origin}${location.pathname}?gpx=${encodeURIComponent(currentGpxUrl)}`;
-    navigator.clipboard.writeText(shareUrl).then(function() {
-      shareBtn.textContent = '✅ Copied!';
-      setTimeout(function() { shareBtn.textContent = '🔗 Copy share link'; }, 2000);
-    }).catch(function() {
-      // Fallback: update URL bar
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(function() {
+        shareBtn.textContent = '✅ Copied!';
+        setTimeout(function() { shareBtn.textContent = '🔗 Copy share link'; }, 2000);
+      }).catch(function() {
+        history.replaceState(null, '', `?gpx=${encodeURIComponent(currentGpxUrl)}`);
+        shareBtn.textContent = '✅ URL updated';
+        setTimeout(function() { shareBtn.textContent = '🔗 Copy share link'; }, 2000);
+      });
+    } else {
       history.replaceState(null, '', `?gpx=${encodeURIComponent(currentGpxUrl)}`);
       shareBtn.textContent = '✅ URL updated';
       setTimeout(function() { shareBtn.textContent = '🔗 Copy share link'; }, 2000);
-    });
+    }
   });
 
   // Speed slider
@@ -2434,6 +2314,7 @@ document.addEventListener('DOMContentLoaded', function() {
   closuresToggle.addEventListener('click', function() {
     closuresVisible = !closuresVisible;
     closuresToggle.classList.toggle('active', closuresVisible);
+    closuresToggle.setAttribute('aria-pressed', String(closuresVisible));
     if (closureLayer && mapInstance) {
       if (closuresVisible) closureLayer.addTo(mapInstance);
       else mapInstance.removeLayer(closureLayer);
@@ -2444,6 +2325,7 @@ document.addEventListener('DOMContentLoaded', function() {
   soccCafesToggle.addEventListener('click', function() {
     cafesVisible = !cafesVisible;
     soccCafesToggle.classList.toggle('active', cafesVisible);
+    soccCafesToggle.setAttribute('aria-pressed', String(cafesVisible));
     if (cafeLayer && mapInstance) {
       if (cafesVisible) cafeLayer.addTo(mapInstance);
       else mapInstance.removeLayer(cafeLayer);
@@ -2454,6 +2336,7 @@ document.addEventListener('DOMContentLoaded', function() {
   osmCafesToggle.addEventListener('click', function() {
     osmCafesVisible = !osmCafesVisible;
     osmCafesToggle.classList.toggle('active', osmCafesVisible);
+    osmCafesToggle.setAttribute('aria-pressed', String(osmCafesVisible));
     if (osmCafeLayer && mapInstance) {
       if (osmCafesVisible) osmCafeLayer.addTo(mapInstance);
       else mapInstance.removeLayer(osmCafeLayer);
@@ -2474,9 +2357,10 @@ document.addEventListener('DOMContentLoaded', function() {
     function startDrag(clientX) {
       const startValAtDrag = parseFloat(startEl.value);
       const endValAtDrag   = parseFloat(endEl.value);
-      const windowSize     = endValAtDrag - startValAtDrag;
-      const maxMiles       = parseFloat(startEl.max);
+      const maxMiles       = parseFloat(startEl.max) || 0;
+      const windowSize     = Math.min(endValAtDrag - startValAtDrag, maxMiles);
       const trackWidth     = wrap.getBoundingClientRect().width;
+      if (trackWidth <= 0 || maxMiles <= 0) return;
       const originX        = clientX;
       fill.classList.add('dragging');
 
@@ -2485,8 +2369,8 @@ document.addEventListener('DOMContentLoaded', function() {
         let newStart = startValAtDrag + deltaMiles;
         let newEnd   = newStart + windowSize;
         // Clamp to valid range while keeping window size fixed
-        if (newStart < 0)          { newStart = 0;          newEnd = windowSize; }
-        if (newEnd   > maxMiles)   { newEnd   = maxMiles;   newStart = maxMiles - windowSize; }
+        if (newStart < 0)          { newStart = 0;          newEnd = Math.min(maxMiles, windowSize); }
+        if (newEnd   > maxMiles)   { newEnd   = maxMiles;   newStart = Math.max(0, maxMiles - windowSize); }
         newStart = Math.round(newStart * 2) / 2;
         newEnd   = Math.round(newEnd   * 2) / 2;
         startEl.value = newStart;
@@ -2535,7 +2419,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Load from URL params if present
   loadFromUrlParams();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAnalyser);
+} else {
+  initAnalyser();
+}
 </script>
 </body>
 </html>

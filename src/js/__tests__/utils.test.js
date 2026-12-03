@@ -9,262 +9,201 @@ import {
   dirBadgeClass,
   hasRoadwork,
   normaliseGpxUrl,
+  safeUrl,
+  parseCsvRows,
+  typeBadgeInfo,
 } from '../utils.js';
 
-/* ── escHtml ─────────────────────────────────────────────────────── */
 describe('escHtml', () => {
-  it('escapes ampersands', () => {
+  it('escapes ampersands, angle brackets, and double quotes', () => {
     expect(escHtml('a & b')).toBe('a &amp; b');
-  });
-
-  it('escapes angle brackets', () => {
     expect(escHtml('<script>')).toBe('&lt;script&gt;');
-  });
-
-  it('escapes double quotes', () => {
     expect(escHtml('"hello"')).toBe('&quot;hello&quot;');
-  });
-
-  it('handles all special chars together', () => {
     expect(escHtml('<a href="x">&</a>')).toBe('&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;');
   });
 
-  it('returns empty string for null', () => {
+  it('handles null, undefined, false, numbers, and plain strings', () => {
     expect(escHtml(null)).toBe('');
-  });
-
-  it('returns empty string for undefined', () => {
     expect(escHtml(undefined)).toBe('');
-  });
-
-  it('returns empty string for false', () => {
     expect(escHtml(false)).toBe('');
-  });
-
-  it('converts numbers to string', () => {
     expect(escHtml(42)).toBe('42');
-  });
-
-  it('passes through plain strings unchanged', () => {
     expect(escHtml('hello world')).toBe('hello world');
-  });
-
-  it('returns empty string for empty input', () => {
     expect(escHtml('')).toBe('');
   });
 });
 
-/* ── safe ────────────────────────────────────────────────────────── */
 describe('safe', () => {
-  it('returns empty string for null', () => {
+  it('handles booleans, nullish, numbers, and trimming', () => {
     expect(safe(null)).toBe('');
-  });
-
-  it('returns empty string for undefined', () => {
     expect(safe(undefined)).toBe('');
-  });
-
-  it('returns empty string for false', () => {
     expect(safe(false)).toBe('');
-  });
-
-  it('returns empty string for true', () => {
     expect(safe(true)).toBe('');
-  });
-
-  it('trims whitespace', () => {
     expect(safe('  hello  ')).toBe('hello');
-  });
-
-  it('converts numbers to trimmed string', () => {
     expect(safe(42)).toBe('42');
-  });
-
-  it('passes through clean strings', () => {
     expect(safe('Road')).toBe('Road');
-  });
-
-  it('returns empty string for empty string', () => {
     expect(safe('')).toBe('');
   });
 });
 
-/* ── safeNum ─────────────────────────────────────────────────────── */
 describe('safeNum', () => {
-  it('parses integer strings', () => {
+  it('parses numbers and returns 0 on non-numeric inputs', () => {
     expect(safeNum('42')).toBe(42);
-  });
-
-  it('parses float strings', () => {
     expect(safeNum('3.14')).toBe(3.14);
-  });
-
-  it('returns 0 for non-numeric strings', () => {
     expect(safeNum('abc')).toBe(0);
-  });
-
-  it('returns 0 for null', () => {
     expect(safeNum(null)).toBe(0);
-  });
-
-  it('returns 0 for undefined', () => {
     expect(safeNum(undefined)).toBe(0);
-  });
-
-  it('returns 0 for empty string', () => {
     expect(safeNum('')).toBe(0);
-  });
-
-  it('passes through numbers', () => {
     expect(safeNum(99)).toBe(99);
-  });
-
-  it('parses strings with trailing text', () => {
     expect(safeNum('42.5 miles')).toBe(42.5);
   });
 });
 
-/* ── normaliseDir ────────────────────────────────────────────────── */
 describe('normaliseDir', () => {
-  it('uppercases direction', () => {
+  it('normalises casing, whitespace, slashes, and nullish values', () => {
     expect(normaliseDir('ne')).toBe('NE');
-  });
-
-  it('strips whitespace', () => {
     expect(normaliseDir(' N E ')).toBe('NE');
-  });
-
-  it('takes first part before slash', () => {
     expect(normaliseDir('NW/SE')).toBe('NW');
-  });
-
-  it('handles null', () => {
     expect(normaliseDir(null)).toBe('');
-  });
-
-  it('handles undefined', () => {
     expect(normaliseDir(undefined)).toBe('');
-  });
-
-  it('handles simple compass directions', () => {
     expect(normaliseDir('S')).toBe('S');
-    expect(normaliseDir('SW')).toBe('SW');
-  });
-
-  it('handles lowercase with slash', () => {
     expect(normaliseDir('sw/ne')).toBe('SW');
   });
 });
 
-/* ── slugify ─────────────────────────────────────────────────────── */
 describe('slugify', () => {
-  it('converts to lowercase', () => {
+  it('slugifies route names and guards null/non-string inputs', () => {
     expect(slugify('Hello')).toBe('hello');
-  });
-
-  it('replaces spaces with hyphens', () => {
     expect(slugify('Hello World')).toBe('hello-world');
-  });
-
-  it('replaces multiple special chars with single hyphen', () => {
     expect(slugify('Foo & Bar!')).toBe('foo-bar');
-  });
-
-  it('strips leading and trailing hyphens', () => {
     expect(slugify('--hello--')).toBe('hello');
-  });
-
-  it('handles route-like names', () => {
     expect(slugify('Ely Cathedral Loop')).toBe('ely-cathedral-loop');
-  });
-
-  it('collapses consecutive non-alphanum chars', () => {
     expect(slugify('a   b...c')).toBe('a-b-c');
+    expect(slugify(null)).toBe('');
+    expect(slugify(undefined)).toBe('');
+    expect(slugify(123)).toBe('123');
   });
 });
 
-/* ── distBadgeClass ──────────────────────────────────────────────── */
-describe('distBadgeClass', () => {
-  it('returns green for distances under 25', () => {
+describe('distBadgeClass & dirBadgeClass & hasRoadwork & typeBadgeInfo', () => {
+  it('returns correct distance badge classes', () => {
     expect(distBadgeClass(10)).toBe('badge-dist-green');
-    expect(distBadgeClass(24)).toBe('badge-dist-green');
-    expect(distBadgeClass(0)).toBe('badge-dist-green');
-  });
-
-  it('returns amber for distances 25-40', () => {
     expect(distBadgeClass(25)).toBe('badge-dist-amber');
-    expect(distBadgeClass(30)).toBe('badge-dist-amber');
     expect(distBadgeClass(40)).toBe('badge-dist-amber');
-  });
-
-  it('returns red for distances over 40', () => {
     expect(distBadgeClass(41)).toBe('badge-dist-red');
-    expect(distBadgeClass(100)).toBe('badge-dist-red');
   });
-});
 
-/* ── dirBadgeClass ───────────────────────────────────────────────── */
-describe('dirBadgeClass', () => {
-  it('returns badge class with direction suffix', () => {
-    expect(dirBadgeClass('N')).toBe('badge-dir-N');
+  it('returns direction badge class for valid compass points and rejects non-compass/XSS inputs', () => {
     expect(dirBadgeClass('SW')).toBe('badge-dir-SW');
+    expect(dirBadgeClass('ne')).toBe('badge-dir-NE');
+    expect(dirBadgeClass('"onmouseover="alert(1)')).toBe('');
+    expect(dirBadgeClass('<svg>')).toBe('');
+    expect(dirBadgeClass('CIRCULAR')).toBe('');
   });
-});
 
-/* ── hasRoadwork ─────────────────────────────────────────────────── */
-describe('hasRoadwork', () => {
-  it('detects "pothole" case-insensitively', () => {
+  it('detects roadwork keywords case-insensitively', () => {
     expect(hasRoadwork('Watch for Pothole near bridge')).toBeTruthy();
-  });
-
-  it('detects "roadworks" case-insensitively', () => {
     expect(hasRoadwork('Roadworks on A14')).toBeTruthy();
-  });
-
-  it('returns falsy for notes without roadwork keywords', () => {
     expect(hasRoadwork('Nice scenic route')).toBeFalsy();
+    expect(hasRoadwork(null)).toBeFalsy();
   });
 
-  it('returns falsy for null/undefined/empty', () => {
-    expect(hasRoadwork(null)).toBeFalsy();
-    expect(hasRoadwork(undefined)).toBeFalsy();
-    expect(hasRoadwork('')).toBeFalsy();
+  it('returns badge class and icon for Road, Gravel, and MTB', () => {
+    expect(typeBadgeInfo('Road')).toEqual({ cls: 'badge-type-road', icon: '🚴' });
+    expect(typeBadgeInfo('Gravel')).toEqual({ cls: 'badge-type-gravel', icon: '🏕' });
+    expect(typeBadgeInfo('MTB')).toEqual({ cls: 'badge-type-mtb', icon: '🚵' });
+    expect(typeBadgeInfo('mtb')).toEqual({ cls: 'badge-type-mtb', icon: '🚵' });
   });
 });
 
-/* ── normaliseGpxUrl ─────────────────────────────────────────────── */
+describe('safeUrl', () => {
+  it('allows http, https, and relative paths', () => {
+    expect(safeUrl('https://connect.garmin.com/modern/course/1')).toBe(
+      'https://connect.garmin.com/modern/course/1'
+    );
+    expect(safeUrl('http://example.com/route.gpx')).toBe('http://example.com/route.gpx');
+    expect(safeUrl('/socc-route-finder/gpx/route.gpx')).toBe('/socc-route-finder/gpx/route.gpx');
+    expect(safeUrl('./gpx/route.gpx')).toBe('./gpx/route.gpx');
+    expect(safeUrl('gpx/route.gpx')).toBe('gpx/route.gpx');
+    expect(safeUrl('public/gpx/route.gpx')).toBe('public/gpx/route.gpx');
+  });
+
+  it('blocks dangerous schemes, control chars, and protocol-relative URLs', () => {
+    expect(safeUrl('javascript:alert(1)')).toBe('');
+    expect(safeUrl('  JaVaScRiPt:alert(1)  ')).toBe('');
+    expect(safeUrl('java\nscript:alert(1)')).toBe('');
+    expect(safeUrl('data:text/html,<script>alert(1)</script>')).toBe('');
+    expect(safeUrl('vbscript:msgbox(1)')).toBe('');
+    expect(safeUrl('file:///etc/passwd')).toBe('');
+    expect(safeUrl('blob:https://example.com/123')).toBe('');
+    expect(safeUrl('//evil.example/xss.js')).toBe('');
+    expect(safeUrl('/\\evil.example/xss.js')).toBe('');
+    expect(safeUrl('\\/evil.example/xss.js')).toBe('');
+    expect(safeUrl('\\\\evil.example\\xss.js')).toBe('');
+    expect(safeUrl(null)).toBe('');
+    expect(safeUrl('')).toBe('');
+  });
+});
+
 describe('normaliseGpxUrl', () => {
   it('converts Google Drive share link to direct download', () => {
     const input = 'https://drive.google.com/file/d/ABC123/view?usp=sharing';
     expect(normaliseGpxUrl(input)).toBe('https://drive.google.com/uc?export=download&id=ABC123');
   });
 
-  it('converts Dropbox link to dl.dropboxusercontent.com', () => {
-    const input = 'https://www.dropbox.com/s/abc/route.gpx?dl=0';
+  it('converts Dropbox link to dl.dropboxusercontent.com preserving other query params', () => {
+    const input = 'https://www.dropbox.com/s/abc/route.gpx?dl=0&rlkey=keepme&st=xyz123';
     const result = normaliseGpxUrl(input);
-    expect(result).toContain('dl.dropboxusercontent.com');
-    expect(result).not.toContain('www.dropbox.com');
-    expect(result).not.toMatch(/[?&]dl=[01]/);
+    expect(result).toBe('https://dl.dropboxusercontent.com/s/abc/route.gpx?rlkey=keepme');
   });
 
-  it('strips st= parameter from Dropbox URLs', () => {
-    const input = 'https://www.dropbox.com/s/abc/route.gpx?dl=0&st=xyz123';
-    const result = normaliseGpxUrl(input);
-    expect(result).not.toContain('st=');
+  it('normalises local, relative, public/gpx, and legacy Netlify paths against baseUrl', () => {
+    expect(normaliseGpxUrl('gpx/loop.gpx', '/socc-route-finder/')).toBe(
+      '/socc-route-finder/gpx/loop.gpx'
+    );
+    expect(normaliseGpxUrl('./gpx/loop.gpx', '/socc-route-finder/')).toBe(
+      '/socc-route-finder/gpx/loop.gpx'
+    );
+    expect(normaliseGpxUrl('/gpx/loop.gpx', '/socc-route-finder/')).toBe(
+      '/socc-route-finder/gpx/loop.gpx'
+    );
+    expect(normaliseGpxUrl('public/gpx/loop.gpx', '/socc-route-finder/')).toBe(
+      '/socc-route-finder/gpx/loop.gpx'
+    );
+    expect(
+      normaliseGpxUrl('https://socc-route-finder.netlify.app/gpx/loop.gpx', '/socc-route-finder/')
+    ).toBe('/socc-route-finder/gpx/loop.gpx');
+    expect(normaliseGpxUrl('/socc-route-finder/gpx/loop.gpx', '/socc-route-finder/')).toBe(
+      '/socc-route-finder/gpx/loop.gpx'
+    );
   });
 
-  it('passes through direct URLs unchanged (after trim)', () => {
-    const input = 'https://example.com/route.gpx';
-    expect(normaliseGpxUrl(input)).toBe('https://example.com/route.gpx');
+  it('converts GitHub blob URLs to raw.githubusercontent.com', () => {
+    const blobUrl = 'https://github.com/org/socc-route-finder/blob/main/public/gpx/loop.gpx';
+    expect(normaliseGpxUrl(blobUrl)).toBe(
+      'https://raw.githubusercontent.com/org/socc-route-finder/main/public/gpx/loop.gpx'
+    );
   });
 
-  it('returns falsy input as-is', () => {
+  it('blocks unsafe schemes and protocol-relative backslash bypasses while preserving falsy input as-is', () => {
+    expect(normaliseGpxUrl('javascript:alert(1)')).toBe('');
+    expect(normaliseGpxUrl('//evil.example/r.gpx')).toBe('');
+    expect(normaliseGpxUrl('/\\evil.example/r.gpx')).toBe('');
+    expect(normaliseGpxUrl('\\/evil.example/r.gpx')).toBe('');
+    expect(normaliseGpxUrl('\\\\evil.example\\r.gpx')).toBe('');
     expect(normaliseGpxUrl(null)).toBe(null);
     expect(normaliseGpxUrl('')).toBe('');
     expect(normaliseGpxUrl(undefined)).toBe(undefined);
-  });
-
-  it('trims whitespace from URLs', () => {
     expect(normaliseGpxUrl('  https://example.com/r.gpx  ')).toBe('https://example.com/r.gpx');
+  });
+});
+
+describe('parseCsvRows', () => {
+  it('parses RFC 4180 quotes, escaped quotes, embedded newlines, and CRLF', () => {
+    const csv = '\uFEFF"Col, A",Col B\r\n"Hello ""World""","Line 1\nLine 2"\r\nPlain,42\r\n';
+    expect(parseCsvRows(csv)).toEqual([
+      ['Col, A', 'Col B'],
+      ['Hello "World"', 'Line 1\nLine 2'],
+      ['Plain', '42'],
+    ]);
   });
 });

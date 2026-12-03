@@ -1,0 +1,5 @@
+N1,Village,Name,Rating,Notes,Saturday,Sunday opening time,Lat,Long,Website
+1,Old Hurst,Johnson's Farm Shop,5,Popular cycling stop with outdoor seating,09:00-16:00,09:00-15:00,52.37826,-0.09073,https://example.com/johnsons
+2,Clavering,The Roastery,5,Great coffee and pastries,08:30-16:00,09:00-15:30,52.09871,0.03648,https://example.com/roastery
+3,Upware,Five Miles from Anywhere,4,Riverside pub stop,11:00-22:00,11:00-21:00,52.30779,0.25243,https://example.com/fivemiles
+4,Hardwick,Amor Coffee,4,Garden seating,09:00-16:00,09:00-15:00,52.21746,0.01047,https://example.com/amor

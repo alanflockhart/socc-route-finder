@@ -1,23 +1,28 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { state, savePrefs, PREFS_KEY } from '../state.js';
 
-/**
- * Tests for filter preference persistence (savePrefs / loadPrefs round-trip).
- *
- * loadPrefs() lives in filters.js which pulls in map/weather/closures modules
- * that depend on the browser's Leaflet global — untestable in jsdom.
- * Instead we test:
- *   1. savePrefs() writes the correct JSON to localStorage
- *   2. The serialisation format is stable (keys, types, defaults)
- * The loadPrefs() restore logic is verified by the E2E suite which runs
- * against the full app in Chromium.
- */
+function createStorageMock() {
+  let store = {};
+  return {
+    getItem(key) {
+      return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null;
+    },
+    setItem(key, val) {
+      store[key] = String(val);
+    },
+    removeItem(key) {
+      delete store[key];
+    },
+    clear() {
+      store = {};
+    },
+  };
+}
 
 describe('savePrefs', () => {
   beforeEach(() => {
-    localStorage.clear();
-    // Reset state to defaults before each test
+    vi.stubGlobal('localStorage', createStorageMock());
     state.region = 'Cambridge Core';
     state.type = 'all';
     state.distMin = 0;
@@ -29,6 +34,11 @@ describe('savePrefs', () => {
     state.closureMode = 'closures';
     state.sort = 'name';
     state.targetDistance = 40;
+    state.fmrPrefs = null;
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('writes preferences to localStorage under the correct key', () => {
@@ -37,7 +47,7 @@ describe('savePrefs', () => {
     expect(stored).not.toBeNull();
   });
 
-  it('serialises default state correctly', () => {
+  it('serialises default state correctly without fmrPrefs', () => {
     savePrefs();
     const prefs = JSON.parse(localStorage.getItem(PREFS_KEY));
 
@@ -51,6 +61,7 @@ describe('savePrefs', () => {
     expect(prefs.closureMode).toBe('closures');
     expect(prefs.sort).toBe('name');
     expect(prefs.targetDistance).toBe(40);
+    expect(prefs).not.toHaveProperty('fmrPrefs');
   });
 
   it('serialises directions as an array (JSON-safe)', () => {
@@ -108,9 +119,17 @@ describe('savePrefs', () => {
     savePrefs();
     const prefs = JSON.parse(localStorage.getItem(PREFS_KEY));
     const expectedKeys = [
-      'targetDistance', 'excludeBusway', 'closureMode',
-      'directions', 'sort', 'region', 'type',
-      'distMin', 'distMax', 'ascentMin', 'ascentMax',
+      'targetDistance',
+      'excludeBusway',
+      'closureMode',
+      'directions',
+      'sort',
+      'region',
+      'type',
+      'distMin',
+      'distMax',
+      'ascentMin',
+      'ascentMax',
     ];
     for (const key of expectedKeys) {
       expect(prefs).toHaveProperty(key);

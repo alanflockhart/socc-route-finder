@@ -1,0 +1,55 @@
+{
+  "incidents": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-0.0005, 52.3063],
+          [-0.0010, 52.3075],
+          [-0.0015, 52.3090]
+        ]
+      },
+      "properties": {
+        "iconCategory": 7,
+        "from": "Swavesey High St",
+        "to": "Station Rd",
+        "startTime": "2026-03-01T08:00:00Z",
+        "endTime": "2026-03-08T18:00:00Z",
+        "delay": 600,
+        "roadNumbers": ["B1050"],
+        "events": [
+          { "description": "Road closed for resurfacing" }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [-0.0907, 52.3782],
+            [-0.0895, 52.3790]
+          ],
+          [
+            [-0.0885, 52.3795],
+            [-0.0870, 52.3802]
+          ]
+        ]
+      },
+      "properties": {
+        "iconCategory": 6,
+        "from": "Old Hurst Rd",
+        "to": "B1040 Junction",
+        "startTime": "2026-03-01T07:00:00Z",
+        "endTime": "2026-03-10T17:00:00Z",
+        "delay": 180,
+        "roadNumbers": ["B1040"],
+        "events": [
+          { "description": "Temporary traffic lights for water main works" }
+        ]
+      }
+    }
+  ]
+}
