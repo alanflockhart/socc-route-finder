@@ -533,3 +533,72 @@ export function computeRouteOverlaps(routes, tracksIndex, opts = {}) {
 
   return result;
 }
+
+/**
+ * Extract partner route polyline and overlapping corridor segments for map display.
+ *
+ * @param {object} mainRoute
+ * @param {object} partnerRoute
+ * @param {object} tracksIndex
+ * @param {{ ignoreMiles?: number, cellMetres?: number }} [opts]
+ * @returns {{ partnerLatLngs: Array<[number, number]>, sharedSegments: Array<Array<[number, number]>> }}
+ */
+export function getOverlapOverlaySegments(mainRoute, partnerRoute, tracksIndex, opts = {}) {
+  const mainEntry = matchRouteToTrackEntry(mainRoute, tracksIndex);
+  const partnerEntry = matchRouteToTrackEntry(partnerRoute, tracksIndex);
+  if (!mainEntry || !partnerEntry) {
+    return { partnerLatLngs: [], sharedSegments: [] };
+  }
+
+  const ignoreMiles = parseNonNegNumber(opts.ignoreMiles, DEFAULT_IGNORE_MILES);
+  const cellMetres = parsePosNumber(opts.cellMetres, DEFAULT_CELL_METRES);
+
+  const refLat = Number.isFinite(Number(mainEntry.start?.[0]))
+    ? Number(mainEntry.start[0])
+    : DEFAULT_REF_LAT;
+  const cosLat = Math.max(0.15, Math.abs(Math.cos((refLat * Math.PI) / 180)));
+  const dLat = cellMetres / METRES_PER_DEG_LAT;
+  const dLon = cellMetres / (METRES_PER_DEG_LAT * cosLat);
+
+  const mainCells = new Set();
+  for (const pt of mainEntry.samples || []) {
+    if (!Array.isArray(pt) || pt.length < 3) continue;
+    const lat = Number(pt[0]);
+    const lon = Number(pt[1]);
+    const cum = Number(pt[2]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || cum < ignoreMiles - 1e-9) continue;
+    const iy = Math.floor(lat / dLat);
+    const ix = Math.floor(lon / dLon);
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        mainCells.add(`${iy + dy}:${ix + dx}`);
+      }
+    }
+  }
+
+  const partnerLatLngs = [];
+  const sharedSegments = [];
+  let currentSeg = [];
+
+  for (const pt of partnerEntry.samples || []) {
+    if (!Array.isArray(pt) || pt.length < 3) continue;
+    const lat = Number(pt[0]);
+    const lon = Number(pt[1]);
+    const cum = Number(pt[2]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    partnerLatLngs.push([lat, lon]);
+
+    const iy = Math.floor(lat / dLat);
+    const ix = Math.floor(lon / dLon);
+    const isShared = cum >= ignoreMiles - 1e-9 && mainCells.has(`${iy}:${ix}`);
+    if (isShared) {
+      currentSeg.push([lat, lon]);
+    } else if (currentSeg.length > 0) {
+      if (currentSeg.length >= 2) sharedSegments.push(currentSeg);
+      currentSeg = [];
+    }
+  }
+  if (currentSeg.length >= 2) sharedSegments.push(currentSeg);
+
+  return { partnerLatLngs, sharedSegments };
+}

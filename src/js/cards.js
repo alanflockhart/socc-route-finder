@@ -59,8 +59,11 @@ export function renderCards() {
   if (_checkHash) _checkHash();
 }
 
-export function buildOverlapWarningHtml(overlaps, { mode = 'contiguous' } = {}) {
+export function buildOverlapWarningHtml(overlaps, opts = {}) {
   if (!Array.isArray(overlaps) || overlaps.length === 0) return '';
+  const mode = opts.mode || 'contiguous';
+  const routeSlug = opts.routeSlug || '';
+  const cardIdx = Number.isFinite(opts.cardIdx) ? opts.cardIdx : 0;
 
   const top = overlaps[0];
   const topVal = mode === 'cumulative' ? top.sharedMiles : top.maxContiguousMiles;
@@ -75,9 +78,15 @@ export function buildOverlapWarningHtml(overlaps, { mode = 'contiguous' } = {}) 
       const shared = Number.isFinite(Number(p.sharedMiles))
         ? Number(p.sharedMiles).toFixed(1)
         : '0.0';
+      const plotBtnHtml = routeSlug
+        ? `<button type="button" class="overlap-plot-btn" data-overlap-plot="${escHtml(p.partnerSlug)}" data-route-slug="${escHtml(routeSlug)}" aria-pressed="false" onclick="window.toggleOverlapPartner('${escHtml(routeSlug)}', '${escHtml(p.partnerSlug)}', ${cardIdx})">🗺 Plot</button>`
+        : '';
       return `<li class="overlap-partner-item">
         <span class="overlap-partner-name">${escHtml(p.partnerName)}</span>
-        <span class="overlap-partner-miles">${escHtml(contig)} mi corridor · ${escHtml(shared)} mi total</span>
+        <span class="overlap-partner-meta">
+          <span class="overlap-partner-miles">${escHtml(contig)} mi corridor · ${escHtml(shared)} mi total</span>
+          ${plotBtnHtml}
+        </span>
       </li>`;
     })
     .join('');
@@ -199,6 +208,8 @@ export function buildCard(route, idx, options = {}) {
     : [];
   const overlapHtml = buildOverlapWarningHtml(overlaps, {
     mode: options.overlapMode ?? state.overlapMode,
+    routeSlug: slug,
+    cardIdx: idx,
   });
 
   return `
@@ -288,6 +299,7 @@ export function buildCard(route, idx, options = {}) {
           </div>
         </div>
         <div class="map-container" id="map-${slug}"></div>
+        <div class="overlap-map-legend hidden" id="overlapLegend-${slug}" aria-live="polite"></div>
         <div class="elevation-wrap">
           <div class="elevation-label">Elevation Profile</div>
           <div class="elevation-chart-wrap">

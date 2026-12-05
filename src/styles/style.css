@@ -111,7 +111,7 @@ img {
   gap: 0.5rem 1rem;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1200;
   border-bottom: 2px solid var(--teal);
   backdrop-filter: blur(10px);
 }
@@ -1301,6 +1301,13 @@ input[type='range']::-webkit-slider-thumb:hover {
 
 .map-container {
   height: 340px;
+  position: relative;
+  overflow: hidden;
+}
+.map-container .leaflet-container,
+.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
 }
 .map-container .leaflet-container {
   height: 100%;
@@ -2609,6 +2616,64 @@ input[type='range']::-webkit-slider-thumb:hover {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: #78350f;
+}
+.overlap-partner-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.overlap-plot-btn {
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  background: #fffbeb;
+  color: #78350f;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.overlap-plot-btn:hover {
+  background: #fef3c7;
+}
+.overlap-plot-btn.active {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+.overlap-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  padding: 0.55rem 1rem;
+  background: var(--white);
+  border-top: 1px solid var(--grey-200);
+  font-size: 0.75rem;
+  color: var(--grey-700);
+}
+.overlap-map-legend.hidden {
+  display: none;
+}
+.legend-title {
+  font-weight: 700;
+  color: var(--dark);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+.legend-swatch.legend-dashed {
+  height: 0;
+  border-top: 3px dashed #7c3aed;
 }
 
 @media (max-width: 480px) {

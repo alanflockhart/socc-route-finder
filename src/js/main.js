@@ -23,6 +23,7 @@ import {
   switchView,
   toggleMap,
   openMapForCard,
+  toggleOverlapPartnerOnCard,
   shareRoute,
   checkHash,
   scrollToCard,
@@ -50,6 +51,7 @@ window.switchView = switchView;
 window.toggleMap = toggleMap;
 window.shareRoute = shareRoute;
 window.toggleCompare = toggleCompare;
+window.toggleOverlapPartner = toggleOverlapPartnerOnCard;
 window.resetFilters = resetFilters;
 
 /* ── Bind UI event listeners (replaces inline onclick handlers) ── */

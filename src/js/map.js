@@ -8,9 +8,10 @@ import {
   safeUrl,
   normaliseGpxUrl,
 } from './utils.js';
-import { state, allCafes, filteredRoutes, openMaps } from './state.js';
+import { state, allRoutes, allCafes, filteredRoutes, openMaps, tracksIndex } from './state.js';
 import { dbg } from './api.js';
 import { addClosuresToCardMap, loadMapClosures, updateClosureLayers } from './closures.js';
+import { getOverlapOverlaySegments } from './overlap.js';
 
 /* ════════════════════════════════════════════════════════════════════
    MAP LOGIC — Master map + individual card maps
@@ -20,6 +21,7 @@ const DIR_BEARING = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW:
 
 export const leafletMaps = {};
 const elevCharts = {};
+const cardOverlapLayers = {};
 
 let masterMapInstance = null;
 let masterMarkerLayer = null;
@@ -71,6 +73,10 @@ export function toggleMap(slug, idx) {
       leafletMaps[slug].remove();
       delete leafletMaps[slug];
     }
+    if (cardOverlapLayers[slug]) {
+      delete cardOverlapLayers[slug];
+    }
+    updateOverlapLegend(slug, false);
     if (elevCharts[slug]) {
       elevCharts[slug].destroy();
       delete elevCharts[slug];
@@ -105,6 +111,131 @@ export function openMapForCard(route, _idx, slug) {
   }
 
   setTimeout(() => initMap(slug, route), 80);
+}
+
+function updateOverlapLegend(routeSlug, hasActiveOverlays) {
+  const legendEl = document.getElementById(`overlapLegend-${routeSlug}`);
+  if (!legendEl) return;
+  if (!hasActiveOverlays) {
+    legendEl.innerHTML = '';
+    legendEl.classList.add('hidden');
+    return;
+  }
+  legendEl.innerHTML = `
+    <span class="legend-title">Overlap Key:</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#e8621a"></span>Main route</span>
+    <span class="legend-item"><span class="legend-swatch legend-dashed" style="border-color:#7c3aed"></span>Partner route</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Initial overlap</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#db2777"></span>Later overlap</span>
+  `;
+  legendEl.classList.remove('hidden');
+}
+
+function updateOverlapPlotButton(routeSlug, partnerSlug, active) {
+  const btn = document.querySelector(
+    `#route-${routeSlug} [data-overlap-plot="${partnerSlug}"]`
+  );
+  if (!btn) return;
+  btn.classList.toggle('active', active);
+  btn.setAttribute('aria-pressed', String(active));
+  btn.textContent = active ? '✓ Plotted' : '🗺 Plot';
+}
+
+export function toggleOverlapPartnerOnCard(routeSlug, partnerSlug, cardIdx = 0) {
+  const route =
+    filteredRoutes.find((r) => (safe(r.slug) || slugify(r.route_name)) === routeSlug) ||
+    filteredRoutes[cardIdx];
+  if (!route) return;
+
+  const partnerRoute = allRoutes.find(
+    (r) => (safe(r.slug) || slugify(r.route_name)) === partnerSlug
+  );
+  if (!partnerRoute || !tracksIndex) return;
+
+  if (!leafletMaps[routeSlug]) {
+    openMaps[routeSlug] = true;
+    openMapForCard(route, cardIdx, routeSlug);
+    setTimeout(() => toggleOverlapPartnerOnCard(routeSlug, partnerSlug, cardIdx), 180);
+    return;
+  }
+
+  const map = leafletMaps[routeSlug];
+  if (!cardOverlapLayers[routeSlug]) {
+    cardOverlapLayers[routeSlug] = new Map();
+  }
+  const layerMap = cardOverlapLayers[routeSlug];
+
+  if (layerMap.has(partnerSlug)) {
+    const existing = layerMap.get(partnerSlug);
+    map.removeLayer(existing);
+    layerMap.delete(partnerSlug);
+    updateOverlapPlotButton(routeSlug, partnerSlug, false);
+    updateOverlapLegend(routeSlug, layerMap.size > 0);
+    return;
+  }
+
+  const { partnerLatLngs, sharedSegments } = getOverlapOverlaySegments(
+    route,
+    partnerRoute,
+    tracksIndex,
+    { ignoreMiles: state.overlapIgnoreMiles }
+  );
+  if (!partnerLatLngs.length) return;
+
+  const group = L.layerGroup();
+  const partnerName = escHtml(safe(partnerRoute.route_name));
+  const partnerPoly = L.polyline(partnerLatLngs, {
+    color: '#7c3aed',
+    weight: 3,
+    opacity: 0.78,
+    dashArray: '6 5',
+  }).bindTooltip(`Partner: ${partnerName}`, { sticky: true });
+  group.addLayer(partnerPoly);
+
+  sharedSegments.forEach((seg, segIdx) => {
+    if (seg.length < 2) return;
+    const isInitial = segIdx === 0;
+    const color = isInitial ? '#2563eb' : '#db2777';
+    const label = isInitial
+      ? `Initial overlap — ${partnerName}`
+      : `Later overlap — ${partnerName}`;
+
+    group.addLayer(
+      L.polyline(seg, { color, weight: 6, opacity: 0.95 }).bindTooltip(label, { sticky: true })
+    );
+    group.addLayer(
+      L.circleMarker(seg[0], {
+        radius: 6,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 1,
+      }).bindTooltip(`${isInitial ? 'Initial overlap start' : 'Later overlap start'} (${partnerName})`)
+    );
+    group.addLayer(
+      L.circleMarker(seg[seg.length - 1], {
+        radius: 6,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 1,
+      }).bindTooltip(`${isInitial ? 'Initial overlap end' : 'Later overlap end'} (${partnerName})`)
+    );
+  });
+
+  group.addTo(map);
+  layerMap.set(partnerSlug, group);
+  updateOverlapPlotButton(routeSlug, partnerSlug, true);
+  updateOverlapLegend(routeSlug, true);
+
+  try {
+    const bounds = partnerPoly.getBounds();
+    if (bounds?.isValid()) {
+      map.fitBounds(map.getBounds().extend(bounds), { padding: [20, 20] });
+    }
+  } catch {
+    // Keep current map bounds if extend fails
+  }
 }
 
 /* ── Share / Hash ── */

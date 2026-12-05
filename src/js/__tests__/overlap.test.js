@@ -10,6 +10,7 @@ import {
 import {
   matchRouteToTrackEntry,
   computeRouteOverlaps,
+  getOverlapOverlaySegments,
   loadTracksIndex,
   clearTracksIndexCache,
 } from '../overlap.js';
@@ -523,5 +524,31 @@ describe('loadTracksIndex & UI integration (filters + cards XSS)', () => {
     state.overlapEnabled = false;
     recomputeOverlaps();
     expect(routeOverlaps.size).toBe(0);
+  });
+
+  it('extracts partner polyline and shared corridor segments for map plotting', () => {
+    const samples = Array.from({ length: 40 }, (_, i) => [
+      52.3 + i * 0.002,
+      -0.0004,
+      Number((i * 0.15).toFixed(2)),
+    ]);
+    const tracksIndex = {
+      routes: {
+        'a.gpx': { garminId: '1', start: [52.3, -0.0004], samples },
+        'b.gpx': { garminId: '2', start: [52.3, -0.0004], samples },
+      },
+    };
+    const routeA = { route_name: 'Route A', gpx_url: 'gpx/a.gpx' };
+    const routeB = { route_name: 'Route B', gpx_url: 'gpx/b.gpx' };
+
+    const { partnerLatLngs, sharedSegments } = getOverlapOverlaySegments(
+      routeA,
+      routeB,
+      tracksIndex,
+      { ignoreMiles: 2 }
+    );
+    expect(partnerLatLngs.length).toBe(40);
+    expect(sharedSegments.length).toBeGreaterThanOrEqual(1);
+    expect(sharedSegments[0].length).toBeGreaterThan(2);
   });
 });
