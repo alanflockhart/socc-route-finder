@@ -41,10 +41,13 @@ jobs:
           fi
 
       - name: Sync new route submissions to Google Sheet webhook (if configured)
-        if: ${{ secrets.SOCC_SHEET_WEBHOOK_URL != '' }}
         env:
           WEBHOOK_URL: ${{ secrets.SOCC_SHEET_WEBHOOK_URL }}
         run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "SOCC_SHEET_WEBHOOK_URL not configured; skipping Sheet sync."
+            exit 0
+          fi
           for file in submissions/*.json; do
             [ -f "$file" ] || continue
             echo "Syncing $file..."
